@@ -6,6 +6,7 @@ canonical_url: "https://massash.com/massage/pir/"
 breadcrumb_section: "Массаж"
 breadcrumb_label: "ПИР"
 output_path: "massage/pir/index.html"
+wa_service: "ПИР"  # короткое название услуги для текста WhatsApp
 
 hero_photo: "/assets/image/general/hero.jpg"
 method_photo: "/assets/image/services/massage/pir.jpg"

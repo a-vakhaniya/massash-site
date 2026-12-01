@@ -1,34 +1,38 @@
-function handleSubmit(e) {
-  e.preventDefault();
-  const form = e.target;
-  const btn = form.querySelector('.btn-submit');
-
-  const data = {
-    name: document.getElementById('name').value,
-    phone: document.getElementById('phone').value,
-    service: document.getElementById('service').value,
-    message: document.getElementById('comment').value,
-    page: window.location.href
-  };
-
-  btn.textContent = 'Отправляем...';
-  btn.disabled = true;
-
-  fetch('https://n8n.ezi.ru/webhook/massash-form', {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify(data)
-  })
-  .then(() => {
-    btn.textContent = 'Заявка отправлена ✓';
-    btn.style.background = '#336859';
-    form.querySelectorAll('input, select, textarea').forEach(el => el.disabled = true);
-  })
-  .catch(() => {
-    btn.textContent = 'Ошибка — попробуйте ещё раз';
-    btn.disabled = false;
-  });
-}
+/* ── COOKIE BANNER ── */
+(function () {
+  var KEY = 'massash_cookie_ok';
+  try {
+    if (localStorage.getItem(KEY) === '1') return;
+  } catch (e) { /* storage unavailable: show banner */ }
+  function initCookieBanner() {
+    if (document.querySelector('.cookie-banner')) return;
+    var bar = document.createElement('div');
+    bar.className = 'cookie-banner';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Уведомление о cookie');
+    bar.innerHTML = '<p class="cookie-banner-text">Сайт использует файлы cookie и Яндекс Метрику для статистики посещений. Подробнее в <a href="/privacy.html">Политике конфиденциальности</a>.</p>' +
+      '<button type="button" class="cookie-banner-btn">Хорошо</button>';
+    // Пока плашка видна, отступ снизу на её высоту, чтобы она не перекрывала контент
+    function padBody() {
+      var bottom = parseFloat(getComputedStyle(bar).bottom) || 0;
+      document.body.style.paddingBottom = (bar.offsetHeight + bottom) + 'px';
+    }
+    bar.querySelector('.cookie-banner-btn').addEventListener('click', function () {
+      try { localStorage.setItem(KEY, '1'); } catch (e) { /* just hide */ }
+      window.removeEventListener('resize', padBody);
+      document.body.style.paddingBottom = '';
+      if (bar.parentNode) bar.parentNode.removeChild(bar);
+    });
+    document.body.appendChild(bar);
+    padBody();
+    window.addEventListener('resize', padBody);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCookieBanner);
+  } else {
+    initCookieBanner();
+  }
+})();
 
 // Reviews carousel
 (function() {

@@ -21,7 +21,7 @@
 <title>{{ meta.title }}</title>
 
 <link rel="stylesheet" href="/css/variables.css">
-<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/main.css?v=20261201">
 <link rel="icon" type="image/svg+xml" href="/assets/image/favicon.svg">
 
 <style>
@@ -209,7 +209,7 @@
   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
 })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=109000859', 'ym');
-ym(109000859, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/109000859" style="position:absolute; left:-9999px;" alt=""></div></noscript>
 </head>
@@ -709,95 +709,7 @@ ym(109000859, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════
-  10. ФОРМА ЗАПИСИ
-══════════════════════════════════════════ -->
-<section class="cta-section" id="booking">
-  <div class="container">
-    <div class="cta-inner">
-
-      <div class="cta-left">
-        <div class="eyebrow cta-eyebrow">Запись на приём</div>
-        <h2 class="cta-h2">Записаться на {{ page_service }}</h2>
-        <p class="cta-sub">Первичная консультация бесплатна — разберём Вашу ситуацию, выберем подходящий формат и ответим на все вопросы.</p>
-        <div class="cta-details">
-          <div class="cta-detail">
-            <div class="cta-detail-icon">📞</div>
-            <div>
-              <div class="cta-detail-text">+7 (926) 663-66-41</div>
-              <div class="cta-detail-sub">Звонок · WhatsApp · Telegram</div>
-            </div>
-          </div>
-          <div class="cta-detail">
-            <div class="cta-detail-icon">✉️</div>
-            <div>
-              <div class="cta-detail-text"><a href="mailto:promassash@gmail.com" style="color:inherit;">promassash@gmail.com</a></div>
-              <div class="cta-detail-sub">Email</div>
-            </div>
-          </div>
-          <div class="cta-detail">
-            <div class="cta-detail-icon">📍</div>
-            <div>
-              <div class="cta-detail-text">г. Москва, м. Аэропорт · Выезд на дом</div>
-              <div class="cta-detail-sub">МКАД и ближайшее Подмосковье</div>
-            </div>
-          </div>
-          <div class="cta-detail">
-            <div class="cta-detail-icon">🕐</div>
-            <div>
-              <div class="cta-detail-text">Пн–Пт 9:00–20:00</div>
-              <div class="cta-detail-sub">Сб–Вс 10:00–18:00</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="cta-form">
-        <div class="form-title">Оставьте заявку</div>
-        <form onsubmit="handleSubmit(event)">
-          <div class="form-row">
-            <div class="field">
-              <label for="name">Ваше имя</label>
-              <input type="text" id="name" placeholder="Анна Иванова" required>
-            </div>
-            <div class="field">
-              <label for="phone">Телефон</label>
-              <input type="tel" id="phone" placeholder="+7 (999) 000-00-00" required>
-            </div>
-          </div>
-          <div class="field">
-            <label for="service">Вид тренировки</label>
-            <select id="service" style="white-space:nowrap">
-              <option value="{{ page_service }}" selected>{{ page_service }}</option>
-              {% if "Функциональный тренинг" != page_service %}<option>Функциональный тренинг</option>{% endif %}
-              {% if "Коррекция осанки и позвоночника" != page_service %}<option>Коррекция осанки и позвоночника</option>{% endif %}
-              {% if "ЛФК — лечебная физкультура" != page_service %}<option>ЛФК — лечебная физкультура</option>{% endif %}
-              {% if "Тренировки для снижения веса" != page_service %}<option>Тренировки для снижения веса</option>{% endif %}
-              {% if "Тренировки при болях в спине" != page_service %}<option>Тренировки при болях в спине</option>{% endif %}
-              {% if "Тренировки для старшего возраста" != page_service %}<option>Тренировки для старшего возраста</option>{% endif %}
-              {% if "Онлайн-тренировки" != page_service %}<option>Онлайн-тренировки</option>{% endif %}
-              <option>Другое</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="comment">Расскажите о Вашей ситуации</label>
-            <textarea id="comment" rows="3" placeholder="Опишите запрос — это поможет подготовиться к встрече..."></textarea>
-          </div>
-          <div class="consent-block">
-            <input type="checkbox" id="consent" name="consent" required>
-            <label for="consent">
-              Я согласен(а) на обработку персональных данных в соответствии с
-              <a href="/privacy.html" target="_blank">Политикой конфиденциальности</a>
-            </label>
-          </div>
-          <button type="submit" class="btn-submit">Отправить заявку</button>
-          <p class="form-note">Отвечаю оперативно в рабочее время</p>
-        </form>
-      </div>
-
-    </div>
-  </div>
-</section>
+{% include 'includes/form.html' %}
 
 {% include 'includes/footer.html' %}
 </body>

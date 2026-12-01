@@ -1,5 +1,6 @@
 section: "training"
 output_path: training/online/index.html
+wa_service: "онлайн-тренировки"  # короткое название услуги для текста WhatsApp
 
 page_service: "Онлайн-тренировки"
 

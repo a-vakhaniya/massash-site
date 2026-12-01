@@ -1,5 +1,6 @@
 section: "training"
 output_path: training/lfk/index.html
+wa_service: "ЛФК"  # короткое название услуги для текста WhatsApp
 
 page_service: "ЛФК — лечебная физкультура"
 
