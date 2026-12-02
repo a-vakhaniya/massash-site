@@ -1,5 +1,6 @@
 section: "training"
 output_path: training/online/index.html
+booking_title: "Записаться на онлайн-тренировки"  # заголовок блока записи (H2), полная фраза
 wa_service: "онлайн-тренировки"  # короткое название услуги для текста WhatsApp
 
 page_service: "Онлайн-тренировки"

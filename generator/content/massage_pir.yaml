@@ -6,6 +6,7 @@ canonical_url: "https://massash.com/massage/pir/"
 breadcrumb_section: "Массаж"
 breadcrumb_label: "ПИР"
 output_path: "massage/pir/index.html"
+booking_title: "Записаться на ПИР"  # заголовок блока записи (H2), полная фраза
 wa_service: "ПИР"  # короткое название услуги для текста WhatsApp
 
 hero_photo: "/assets/image/general/hero.jpg"

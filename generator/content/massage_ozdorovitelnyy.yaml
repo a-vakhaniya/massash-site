@@ -6,6 +6,7 @@ canonical_url: "https://massash.com/massage/ozdorovitelnyy/"
 breadcrumb_section: "Массаж"
 breadcrumb_label: "Оздоровительный массаж"
 output_path: "massage/ozdorovitelnyy/index.html"
+booking_title: "Записаться на оздоровительный массаж"  # заголовок блока записи (H2), полная фраза
 
 hero_photo: "/assets/image/general/hero.jpg"
 method_photo: "/assets/image/services/massage/ozdorovitelnyy.jpg"

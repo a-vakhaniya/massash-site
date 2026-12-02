@@ -1,6 +1,7 @@
 section: "rehab"
 template: "rehab_programma.html"
 output_path: rehab/programma-vosstanovleniya/index.html
+booking_title: "Записаться на программу восстановления"  # заголовок блока записи (H2), полная фраза
 wa_service: "программа восстановления"  # короткое название услуги для текста WhatsApp
 
 # Используется в форме записи и заголовке раздела

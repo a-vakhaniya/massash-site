@@ -1,5 +1,6 @@
 section: "training"
 output_path: training/spine/index.html
+booking_title: "Записаться на тренировки при болях в спине"  # заголовок блока записи (H2), полная фраза
 
 page_service: "Тренировки при болях в спине"
 

@@ -1,5 +1,6 @@
 section: "training"
 output_path: training/55plus/index.html
+booking_title: "Записаться на тренировки для старшего возраста"  # заголовок блока записи (H2), полная фраза
 
 page_service: "Тренировки для старшего возраста"
 

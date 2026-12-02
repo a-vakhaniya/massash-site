@@ -1,5 +1,6 @@
 section: "training"
 output_path: training/lfk/index.html
+booking_title: "Записаться на ЛФК"  # заголовок блока записи (H2), полная фраза
 wa_service: "ЛФК"  # короткое название услуги для текста WhatsApp
 
 page_service: "ЛФК — лечебная физкультура"
