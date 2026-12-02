@@ -1,0 +1,68 @@
+{#- ОБЩИЙ ФУТЕР САЙТА — правится только здесь.
+    Подключается на страницах генератора (через includes/footer.html)
+    и на ручных страницах между маркерами <!-- @block footer --> ... <!-- @endblock -->.
+    Параметры (задаются в маркере, например <!-- @block footer reviews_url="#reviews" -->):
+      footer_id         id у <footer>, по умолчанию contacts; пустое значение — без id
+      about_url         ссылка «Обо мне», по умолчанию /#about
+      reviews_url       ссылка «Отзывы», по умолчанию /#reviews
+      specialist_link   "yes" — добавить ссылку «Вахания А.П.» в колонку «Специалисты»
+      address           "home" — адрес «г. Москва · выезд на дом» без ссылки
+-#}
+{%- set footer_id = footer_id if footer_id is defined else 'contacts' -%}
+<footer class="footer"{% if footer_id %} id="{{ footer_id }}"{% endif %}>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">mas<span>sash</span></div>
+        <p class="footer-tagline">Профессиональный массаж, реабилитация и оздоровительные тренировки в Москве.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Услуги</div>
+        <div class="footer-links">
+          <a href="/massage/">Массаж</a>
+          <a href="/rehab/">Реабилитация</a>
+          <a href="/training/">Тренировки</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Специалисты</div>
+        <div class="footer-links">
+          <a href="/specialists/">Все специалисты</a>
+{%- if specialist_link == 'yes' %}
+          <a href="/specialists/vakhaniya/">Вахания А.П.</a>
+{%- endif %}
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Информация</div>
+        <div class="footer-links">
+          <a href="{{ about_url | default('/#about') }}">Обо мне</a>
+          <a href="{{ reviews_url | default('/#reviews') }}">Отзывы</a>
+          <a href="/oferta.html">Оферта</a>
+          <a href="/privacy.html">Политика конфиденциальности</a>
+          <a href="/anketa/">Анкета</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Контакты</div>
+        <div class="footer-links">
+          <a href="tel:+79266636641">+7 (926) 663-66-41</a>
+          <a href="mailto:promassash@gmail.com">promassash@gmail.com</a>
+{%- if address == 'home' %}
+          <span>г. Москва · выезд на дом</span>
+{%- else %}
+          <a href="#contacts">г. Москва, м. Аэропорт</a>
+{%- endif %}
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 ИП Вахания Александр Петрович · ИНН 504410052123</div>
+      <div class="footer-copy">
+        <a href="/oferta.html">Оферта</a> ·
+        <a href="/privacy.html">Политика конфиденциальности</a>
+      </div>
+      <div class="footer-copy">Сайт разработан <a href="https://digital.ezi.ru/" target="_blank" rel="noopener">DigitalEzi</a></div>
+    </div>
+  </div>
+</footer>

@@ -1,12 +1,21 @@
 #!/usr/bin/env python3
-"""Сборка страниц massash из generator/content/*.yaml.
+"""Сборка сайта massash.
+
+Что собирается:
+  1. Страницы из generator/content/*.yaml (шаблоны generator/templates/*.html).
+  2. Общие блоки в ручных страницах: всё между маркерами
+         <!-- @block footer -->  ...  <!-- @endblock -->
+     заменяется на generator/templates/blocks/footer.html.
+     В маркере можно передать параметры: <!-- @block footer reviews_url="#reviews" -->
+     Остальной текст ручной страницы не трогается.
 
 Запуск (из корня проекта или из любой папки):
     python generator/build.py --check            проверка: собрать в памяти и сравнить с файлами сайта, ничего не записывает
     python generator/build.py --check --diff     то же + показать отличия построчно
     python generator/build.py --out D:/tmp/site  записать собранные страницы в другую папку (сайт не трогается)
-    python generator/build.py                    пересобрать страницы сайта (записывает только изменившиеся файлы)
-    python generator/build.py training_osanka    только одна страница (можно несколько имён, с любым режимом)
+    python generator/build.py                    пересобрать сайт (записывает только изменившиеся файлы)
+    python generator/build.py training_osanka    только указанные страницы: имя yaml без .yaml
+    python generator/build.py index.html         или путь ручной страницы
 
 Файлы в content/, начинающиеся с "_", — общие данные, а не страницы.
 Они доступны во всех шаблонах под своим именем: _crosssell_tags.yaml -> crosssell_tags.
@@ -15,6 +24,7 @@ import argparse
 import difflib
 import glob
 import os
+import re
 import sys
 
 import yaml
@@ -24,6 +34,21 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
 CONTENT_DIR = os.path.join(SCRIPT_DIR, 'content')
 TEMPLATE_DIR = os.path.join(SCRIPT_DIR, 'templates')
+
+# Папки, где ручные страницы не ищем
+SKIP_DIRS = {'generator', '_archive', '.git', '.claude', '.kilo', '.gigacode', 'assets', 'node_modules'}
+
+# Версия общих файлов стилей и скриптов (?v=...). Меняйте её после правки
+# css/main.css, css/legal.css или js/main.js — браузеры посетителей загрузят новые файлы.
+# build.py проставляет её на всех страницах сайта, включая ручные.
+ASSET_VERSION = '20261202'
+ASSET_RE = re.compile(r'(/(?:css/main\.css|css/legal\.css|js/main\.js)\?v=)\d+')
+
+BLOCK_RE = re.compile(
+    r'(<!-- @block (\w+)((?:\s+\w+="[^"]*")*)\s*-->)(.*?)(<!-- @endblock -->)',
+    re.DOTALL,
+)
+PARAM_RE = re.compile(r'(\w+)="([^"]*)"')
 
 
 def load_yaml(path):
@@ -40,7 +65,7 @@ def load_shared():
     return shared
 
 
-def page_names():
+def yaml_pages():
     names = []
     for path in sorted(glob.glob(os.path.join(CONTENT_DIR, '*.yaml'))):
         name = os.path.splitext(os.path.basename(path))[0]
@@ -60,12 +85,48 @@ def pick_template(data):
     return 'service.html'
 
 
-def render(env, shared, name):
+def render_yaml_page(env, shared, name):
     data = load_yaml(os.path.join(CONTENT_DIR, f'{name}.yaml'))
     context = dict(shared)
     context.update(data)
     html = env.get_template(pick_template(data)).render(**context)
     return data['output_path'], html
+
+
+def hand_pages(generated_paths):
+    """Ручные .html-страницы с маркерами @block (кроме страниц из yaml)."""
+    found = []
+    for dirpath, dirnames, filenames in os.walk(PROJECT_ROOT):
+        rel_dir = os.path.relpath(dirpath, PROJECT_ROOT)
+        if rel_dir == '.':
+            dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+        for fn in filenames:
+            if not fn.endswith('.html'):
+                continue
+            rel = os.path.normpath(os.path.join(rel_dir, fn)).replace('\\', '/')
+            if rel in generated_paths:
+                continue
+            text = read_file(os.path.join(PROJECT_ROOT, rel))
+            if text and ('<!-- @block ' in text or ASSET_RE.search(text)):
+                found.append(rel)
+    return sorted(found)
+
+
+def render_hand_page(env, shared, rel_path):
+    html = read_file(os.path.join(PROJECT_ROOT, rel_path))
+
+    def replace(m):
+        name, params = m.group(2), dict(PARAM_RE.findall(m.group(3)))
+        context = dict(shared)
+        context.update(params)
+        block = env.get_template(f'blocks/{name}.html').render(**context)
+        return f'{m.group(1)}\n{block}\n{m.group(5)}'
+
+    return rel_path, BLOCK_RE.sub(replace, html)
+
+
+def set_asset_version(html):
+    return ASSET_RE.sub(lambda m: m.group(1) + ASSET_VERSION, html)
 
 
 def write_file(path, html):
@@ -83,8 +144,8 @@ def read_file(path):
 
 
 def main():
-    ap = argparse.ArgumentParser(description='Сборка страниц massash')
-    ap.add_argument('pages', nargs='*', help='имена yaml без .yaml (по умолчанию все)')
+    ap = argparse.ArgumentParser(description='Сборка сайта massash')
+    ap.add_argument('pages', nargs='*', help='имена yaml без .yaml или пути ручных страниц (по умолчанию всё)')
     ap.add_argument('--check', action='store_true', help='только сравнить с сайтом, ничего не записывать')
     ap.add_argument('--diff', action='store_true', help='вместе с --check: показать отличия')
     ap.add_argument('--out', help='записать результат в эту папку вместо сайта')
@@ -92,11 +153,23 @@ def main():
 
     env = Environment(loader=FileSystemLoader(TEMPLATE_DIR), autoescape=False)
     shared = load_shared()
-    names = args.pages or page_names()
+    shared['asset_version'] = ASSET_VERSION
+
+    all_yaml = yaml_pages()
+    generated_paths = {load_yaml(os.path.join(CONTENT_DIR, f'{n}.yaml'))['output_path'] for n in all_yaml}
+    if args.pages:
+        names = [p for p in args.pages if not p.endswith('.html')]
+        hands = [p.replace('\\', '/') for p in args.pages if p.endswith('.html')]
+    else:
+        names = all_yaml
+        hands = hand_pages(generated_paths)
+
+    jobs = [render_yaml_page(env, shared, n) for n in names]
+    jobs += [render_hand_page(env, shared, p) for p in hands]
+    jobs = [(p, set_asset_version(h)) for p, h in jobs]
 
     same, changed, written = [], [], []
-    for name in names:
-        rel_path, html = render(env, shared, name)
+    for rel_path, html in jobs:
         site_path = os.path.join(PROJECT_ROOT, rel_path)
         current = read_file(site_path)
 
@@ -121,13 +194,14 @@ def main():
             written.append(rel_path)
 
     print()
+    total = f'{len(jobs)} страниц ({len(names)} из yaml, {len(hands)} ручных с блоками)'
     if args.check:
-        print(f'Проверка: {len(names)} страниц, совпадают {len(same)}, отличаются {len(changed)}')
+        print(f'Проверка: {total}, совпадают {len(same)}, отличаются {len(changed)}')
         for p in changed:
             print(f'  отличается: {p}')
         sys.exit(1 if changed else 0)
     target = os.path.abspath(args.out) if args.out else PROJECT_ROOT
-    print(f'Записано {len(written)} файлов в {target}; без изменений: {len(same) if not args.out else 0}')
+    print(f'Собрано {total}. Записано {len(written)} файлов в {target}')
     for p in written:
         print(f'  {p}')
 
