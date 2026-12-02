@@ -6,6 +6,7 @@ canonical_url: "https://massash.com/massage/antistress/"
 breadcrumb_section: "Массаж"
 breadcrumb_label: "Антистрессовый массаж"
 output_path: "massage/antistress/index.html"
+sp_comment_marks: true  # временно: подписи (открыта)/(закрыта) в HTML-комментариях прайса, уйдёт на этапе 5
 
 hero_eyebrow: "АНТИСТРЕССОВЫЙ МАССАЖ · МОСКВА · ВЫЕЗД НА ДОМ"
 h1: "Антистрессовый массаж"

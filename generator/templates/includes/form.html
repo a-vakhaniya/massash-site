@@ -1,8 +1,10 @@
-{# Текст WhatsApp: wa_service из yaml, иначе H1 страницы с маленькой буквы (аббревиатуры не трогаем) #}
-{% set wa_name = wa_service if wa_service is defined else (hero.h1 if hero is defined else h1) %}
-{% set wa_name = wa_name[:1]|lower ~ wa_name[1:] if wa_name[1:2] == wa_name[1:2]|lower else wa_name %}
+{#- Текст WhatsApp: wa_service из yaml, иначе H1 страницы с маленькой буквы (аббревиатуры не трогаем) -#}
+{%- set wa_name = wa_service if wa_service is defined else (hero.h1 if hero is defined else h1) -%}
+{%- set wa_name = wa_name[:1]|lower ~ wa_name[1:] if wa_name[1:2] == wa_name[1:2]|lower else wa_name -%}
+{#- Заголовок блока: booking_title из yaml (полная фраза в правильном падеже),
+    иначе старая автоматическая подстановка. -#}
 <!-- ══════════════════════════════════════════
-  11. ЗАПИСЬ: КОНТАКТЫ
+  {% if section == "training" %}10{% else %}11{% endif %}. ФОРМА ЗАПИСИ
 ══════════════════════════════════════════ -->
 <section class="cta-section" id="booking">
   <div class="container">
@@ -10,7 +12,7 @@
 
       <div class="cta-left">
         <div class="eyebrow cta-eyebrow">Запись на приём</div>
-        <h2 class="cta-h2">{% if section == "training" %}Записаться на {{ page_service if page_service[:2] == page_service[:2] | upper else (page_service[:1] | lower) ~ page_service[1:] }}{% else %}Запишитесь на {{ breadcrumb_label | lower }}{% endif %}</h2>
+        <h2 class="cta-h2">{% if booking_title is defined %}{{ booking_title }}{% elif section == "training" %}Записаться на {{ page_service if page_service[:2] == page_service[:2] | upper else (page_service[:1] | lower) ~ page_service[1:] }}{% else %}Запишитесь на {{ breadcrumb_label | lower }}{% endif %}</h2>
         <p class="cta-sub">Первичная консультация бесплатна — разберём Вашу ситуацию, выберем подходящий формат и ответим на все вопросы.</p>
         <div class="cta-details">
           <div class="cta-detail">

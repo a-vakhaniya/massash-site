@@ -2,6 +2,7 @@ section: "training"
 output_path: training/osanka/index.html
 
 page_service: "Коррекция осанки"
+booking_title: "Записаться на коррекцию осанки"  # заголовок блока записи, полная фраза
 
 meta:
   title: "Коррекция осанки в Москве — персональные тренировки на дому | massash"

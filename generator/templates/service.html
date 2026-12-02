@@ -249,10 +249,9 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
           <div class="crosssell-tile-title">Восстановление после травм и операций</div>
           <div class="crosssell-tile-desc">Системная работа при хронической боли, нарушениях осанки, постоперационном восстановлении. Индивидуальная программа и контроль результата.</div>
           <div class="crosssell-tile-tags tile-tags">
-            <a href="/rehab/osanka/" class="tag-outline terra">Осанка</a>
-            <a href="/rehab/osteohondroz/" class="tag-outline terra">Позвоночник</a>
-            <a href="/rehab/ploskostopie/" class="tag-outline terra">Плоскостопие</a>
-            <a href="/rehab/shoulder/" class="tag-outline terra">Плечо и рука</a>
+            {%- for t in crosssell_tags.rehab %}
+            <a href="{{ t.url }}" class="{{ t.cls }}">{{ t.label }}</a>
+            {%- endfor %}
           </div>
         </div>
         <div class="crosssell-tile-action">
@@ -273,9 +272,9 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
           <div class="crosssell-tile-title">Движение как основа здоровья</div>
           <div class="crosssell-tile-desc">Персональные тренировки с акцентом на функциональное движение, стабилизацию позвоночника и укрепление тела. Для тех, кто хочет двигаться правильно — без боли и травм.</div>
           <div class="crosssell-tile-tags tile-tags">
-            <a href="/training/functional/" class="tag-outline muted">Функциональный тренинг</a>
-            <a href="/training/lfk/" class="tag-outline muted">ЛФК</a>
-            <a href="/training/stabilization/" class="tag-outline muted">Стабилизация</a>
+            {%- for t in crosssell_tags.training %}
+            <a href="{{ t.url }}" class="{{ t.cls }}">{{ t.label }}</a>
+            {%- endfor %}
           </div>
         </div>
         <div class="crosssell-tile-action">

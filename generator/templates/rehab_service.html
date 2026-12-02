@@ -367,9 +367,10 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
           <div class="crosssell-tile-desc">{{ item.description }}</div>
           {% if item.tags %}
           <div class="crosssell-tile-tags tile-tags">
-            {% for tag in item.tags %}
-            <a href="{{ tag.url }}" class="tag-outline terra">{{ tag.label }}</a>
-            {% endfor %}
+            {%- set tags_key = 'massage' if 'массаж' in item.tag|lower else ('training' if 'тренировки' in item.tag|lower else 'rehab') %}
+            {%- for t in crosssell_tags[tags_key] %}
+            <a href="{{ t.url }}" class="{{ t.cls }}">{{ t.label }}</a>
+            {%- endfor %}
           </div>
           {% endif %}
         </div>
