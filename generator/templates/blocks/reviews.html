@@ -1,0 +1,56 @@
+{#- ОБЩИЙ БЛОК ОТЗЫВОВ — разметка правится только здесь, тексты — в content/_reviews.yaml.
+    Подключается на страницах генератора (через includes/reviews.html)
+    и на ручных страницах между маркерами <!-- @block reviews --> ... <!-- @endblock -->.
+    Показываются все отзывы на всех страницах, по полю order.
+    Карусель, стрелки, точки на мобильном и «Читать полностью» делает /js/main.js.
+-#}
+{%- set star = '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>' -%}
+{%- set arrow = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 8 16 12 12 16"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg>' -%}
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="reviews-head">
+      <div>
+        <div class="eyebrow">Отзывы клиентов</div>
+        <h2 class="reviews-h2">Что говорят клиенты</h2>
+      </div>
+      <div class="reviews-nav">
+        <button class="reviews-nav-btn" id="rev-prev" aria-label="Назад">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button class="reviews-nav-btn" id="rev-next" aria-label="Вперёд">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reviews-track-wrap">
+      <div class="reviews-track" id="reviews-track">
+{% for r in reviews | sort(attribute='order') %}
+        <div class="review-card">
+          <div class="review-stars">
+{%- for i in range(5) %}
+            <svg viewBox="0 0 24 24"{% if i >= (r.rating or 5) %} style="opacity:0.25"{% endif %}>{{ star }}</svg>
+{%- endfor %}
+          </div>
+          <p class="review-text">{{ r.text }}</p>
+          <div class="review-meta">
+            <div class="review-avatar">{{ r.name[0] }}</div>
+            <div><div class="review-name">{{ r.name }}</div><div class="review-date">{{ r.date }}</div></div>
+          </div>
+          <div class="review-source">{{ r.source | upper }}</div>
+        </div>
+{% endfor %}
+      </div>
+    </div>
+    <div class="reviews-footer">
+      <span class="reviews-footer-label">Все отзывы на Яндекс Услугах и Авито:</span>
+      <a href="https://uslugi.yandex.ru/profile/AleksandrVakhaniya-256116" class="btn-review-link" target="_blank" rel="noopener">
+        {{ arrow }}
+        Яндекс Услуги
+      </a>
+      <a href="https://www.avito.ru/moskva/predlozheniya_uslug/massazh_i_reabilitatsiya._insult_travmy_2214479851#open-reviews-list" class="btn-review-link" target="_blank" rel="noopener">
+        {{ arrow }}
+        Авито
+      </a>
+    </div>
+  </div>
+</section>
