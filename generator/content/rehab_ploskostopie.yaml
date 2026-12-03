@@ -3,36 +3,6 @@ output_path: rehab/ploskostopie/index.html
 service: rehab_ploskostopie  # id услуги в _services.yaml (цены, hero, прайс)
 booking_title: "Записаться на коррекцию плоскостопия"  # заголовок блока записи (H2), полная фраза
 
-crosssell_items:
-  - tag: "МАССАЖ"
-    title: "Классический массаж"
-    description: "Общеукрепляющий массаж для снятия напряжения — хорошее дополнение к курсу коррекции плоскостопия."
-    url: "/massage/klassicheskiy/"
-    image: "/assets/image/catalog/massage.jpg"
-    price: "от 4 500 ₽"
-    duration: "60–90 мин"
-    tags:
-      - label: "КЛАССИЧЕСКИЙ"
-        url: "/massage/klassicheskiy/"
-      - label: "СПОРТИВНЫЙ"
-        url: "/massage/sportivnyy/"
-      - label: "АНТИСТРЕССОВЫЙ"
-        url: "/massage/antistress/"
-  - tag: "ТРЕНИРОВКИ"
-    title: "Функциональный тренинг"
-    description: "Персональные тренировки для укрепления тела — следующий шаг после восстановительной работы."
-    url: "/training/funkcionalnyy/"
-    image: "/assets/image/catalog/personal-trainer.jpg"
-    price: "от 4 500 ₽"
-    duration: "60 мин"
-    tags:
-      - label: "ФУНКЦИОНАЛЬНЫЙ ТРЕНИНГ"
-        url: "/training/funkcionalnyy/"
-      - label: "ЛФК"
-        url: "/training/lfk/"
-      - label: "РЕАБИЛИТАЦИЯ"
-        url: "/rehab/"
-
 meta:
   title: "Коррекция плоскостопия у взрослых в Москве — на дому | massash"
   description: "Работа с плоскостопием у взрослых на дому в Москве. Массаж стоп и голеней, ПИР, ЛФК — трёхфазная программа восстановления. Специалист по реабилитационной работе."

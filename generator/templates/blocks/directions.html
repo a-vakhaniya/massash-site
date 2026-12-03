@@ -1,0 +1,33 @@
+{#- Три плитки «Массаж / Реабилитация / Тренировки» на главной и specialists/vakhaniya.
+    Данные: content/_crosssell.yaml (тексты), content/_services.yaml (цены, теги). #}
+    <div class="services-tiles">
+{%- for key in crosssell.home_order %}
+{%- set t = crosssell.tiles[key] %}
+{%- set g = svc_groups[key] %}
+
+      <!-- {{ t.eyebrow }} -->
+      <div class="service-tile">
+        <div class="tile-img{% if t.home.tint %} {{ t.home.tint }}{% endif %}">
+          <img src="{{ t.image }}" alt="{{ t.eyebrow }}">
+        </div>
+        <div class="tile-body">
+          <div class="tile-eyebrow{% if t.home.eyebrow %} {{ t.home.eyebrow }}{% endif %}">{{ t.eyebrow }}</div>
+          <h3 class="tile-title">{{ t.title }}</h3>
+          <p class="tile-desc">{{ t.desc }}</p>
+          <div class="tile-tags">
+{%- for s in g.tags %}
+            <a href="{{ s.url }}" class="tag-outline{% if t.home.tag %} {{ t.home.tag }}{% endif %}">{{ s.tag }}</a>
+{%- endfor %}
+          </div>
+        </div>
+        <div class="tile-action">
+          <div>
+            <div class="tile-price">{{ g.from_text }}</div>
+            <div class="tile-price-sub">{{ g.price_sub }}</div>
+          </div>
+          <a href="{{ t.url }}" class="btn-tile{% if t.button %} {{ t.button }}{% endif %}">Подробнее</a>
+        </div>
+      </div>
+{%- endfor %}
+
+    </div>

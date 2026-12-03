@@ -1,0 +1,43 @@
+{#- Секция «Другие направления»: две плитки, кроме своего раздела.
+    Данные: content/_crosssell.yaml (тексты), content/_services.yaml (цены, теги).
+    Параметр: section — massage | rehab | training. -#}
+{%- set h = crosssell.head[section] %}
+<section class="massage-crosssell" style="padding: var(--section-py, 80px) 0;">
+  <div class="container">
+    <div class="massage-crosssell-head">
+      <div class="eyebrow">Другие направления</div>
+      <h2 class="massage-crosssell-h2">{{ h.h2 }}</h2>
+      <p class="massage-crosssell-sub">{{ h.sub }}</p>
+    </div>
+    <div class="crosssell-tiles">
+{%- for key in crosssell.order if key != section %}
+{%- set t = crosssell.tiles[key] %}
+{%- set g = svc_groups[key] %}
+
+      <div class="crosssell-tile">
+        <div class="crosssell-tile-img">
+          <img src="{{ t.image }}" alt="{{ t.eyebrow }}">
+        </div>
+        <div class="crosssell-tile-body">
+          <div class="crosssell-tile-eyebrow{% if t.crosssell.eyebrow %} {{ t.crosssell.eyebrow }}{% endif %}">{{ t.eyebrow }}</div>
+          <div class="crosssell-tile-title">{{ t.title }}</div>
+          <div class="crosssell-tile-desc">{{ t.desc }}</div>
+          <div class="crosssell-tile-tags tile-tags">
+{%- for s in g.tags %}
+            <a href="{{ s.url }}" class="tag-outline{% if t.crosssell.tag %} {{ t.crosssell.tag }}{% endif %}">{{ s.tag }}</a>
+{%- endfor %}
+          </div>
+        </div>
+        <div class="crosssell-tile-action">
+          <div>
+            <div class="crosssell-tile-price">{{ g.from_text }}</div>
+            <div class="crosssell-tile-price-sub">{{ g.price_sub }}</div>
+          </div>
+          <a href="{{ t.url }}" class="btn-tile{% if t.button %} {{ t.button }}{% endif %}">Подробнее</a>
+        </div>
+      </div>
+{%- endfor %}
+
+    </div>
+  </div>
+</section>

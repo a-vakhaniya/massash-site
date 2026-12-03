@@ -3,36 +3,6 @@ output_path: rehab/osanka/index.html
 service: rehab_osanka  # id услуги в _services.yaml (цены, hero, прайс)
 booking_title: "Записаться на исправление осанки и сколиоза"  # заголовок блока записи (H2), полная фраза
 
-crosssell_items:
-  - tag: "МАССАЖ"
-    title: "Классический массаж"
-    description: "Снятие мышечного напряжения и работа с зажатыми зонами — хорошее дополнение к программе коррекции осанки."
-    url: "/massage/klassicheskiy/"
-    image: "/assets/image/catalog/massage.jpg"
-    price: "от 4 500 ₽"
-    duration: "60–90 мин"
-    tags:
-      - label: "КЛАССИЧЕСКИЙ"
-        url: "/massage/klassicheskiy/"
-      - label: "СПОРТИВНЫЙ"
-        url: "/massage/sportivnyy/"
-      - label: "АНТИСТРЕССОВЫЙ"
-        url: "/massage/antistress/"
-  - tag: "ТРЕНИРОВКИ"
-    title: "Функциональный тренинг"
-    description: "Персональные тренировки для укрепления тела — следующий шаг после восстановительной работы."
-    url: "/training/funkcionalnyy/"
-    image: "/assets/image/catalog/personal-trainer.jpg"
-    price: "от 4 500 ₽"
-    duration: "60 мин"
-    tags:
-      - label: "ФУНКЦИОНАЛЬНЫЙ ТРЕНИНГ"
-        url: "/training/funkcionalnyy/"
-      - label: "ЛФК"
-        url: "/training/lfk/"
-      - label: "ОСАНКА"
-        url: "/rehab/osanka/"
-
 meta:
   title: "Исправление осанки и сколиоза в Москве — на дому | massash"
   description: "Коррекция осанки и сколиоза на дому в Москве. Индивидуальная программа — массаж, упражнения, работа с позвоночником. Специалист по реабилитационной работе."

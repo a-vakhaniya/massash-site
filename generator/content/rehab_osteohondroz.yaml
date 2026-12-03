@@ -3,36 +3,6 @@ output_path: rehab/osteohondroz/index.html
 service: rehab_osteohondroz  # id услуги в _services.yaml (цены, hero, прайс)
 booking_title: "Записаться на восстановление при остеохондрозе"  # заголовок блока записи (H2), полная фраза
 
-crosssell_items:
-  - tag: "МАССАЖ"
-    title: "Классический массаж"
-    description: "Общеукрепляющий массаж для снятия напряжения и улучшения самочувствия — хорошее дополнение к курсу."
-    url: "/massage/klassicheskiy/"
-    image: "/assets/image/catalog/massage.jpg"
-    price: "от 4 500 ₽"
-    duration: "60–90 мин"
-    tags:
-      - label: "КЛАССИЧЕСКИЙ"
-        url: "/massage/klassicheskiy/"
-      - label: "СПОРТИВНЫЙ"
-        url: "/massage/sportivnyy/"
-      - label: "АНТИСТРЕССОВЫЙ"
-        url: "/massage/antistress/"
-  - tag: "ТРЕНИРОВКИ"
-    title: "Функциональный тренинг"
-    description: "Персональные тренировки для укрепления мышечного корсета — следующий шаг после восстановительной работы."
-    url: "/training/funkcionalnyy/"
-    image: "/assets/image/catalog/personal-trainer.jpg"
-    price: "от 4 500 ₽"
-    duration: "60 мин"
-    tags:
-      - label: "ФУНКЦИОНАЛЬНЫЙ ТРЕНИНГ"
-        url: "/training/funkcionalnyy/"
-      - label: "ЛФК"
-        url: "/training/lfk/"
-      - label: "ОСАНКА"
-        url: "/rehab/osanka/"
-
 meta:
   title: "Восстановление при остеохондрозе в Москве — на дому | massash"
   description: "Работа с болями при остеохондрозе шеи, спины и поясницы на дому в Москве. Массаж, упражнения, индивидуальная программа. Специалист по реабилитационной работе."

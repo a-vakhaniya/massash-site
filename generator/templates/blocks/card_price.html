@@ -1,0 +1,9 @@
+{#- Цена в карточке услуги на хабах massage/, rehab/, training/.
+    Данные: content/_services.yaml. Параметр: service — id услуги. -#}
+{%- set s = svc[service] %}
+          <div>
+            <div class="massage-card-price">{{ s.from_text }}</div>
+{%- if s.price_sub %}
+            <div class="massage-card-price-sub">{{ s.price_sub }}</div>
+{%- endif %}
+          </div>

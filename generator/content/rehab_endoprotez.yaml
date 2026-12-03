@@ -76,36 +76,6 @@ faq:
   - question: "Выезжаете на дом?"
     answer: "Да, выезжаю на дом по Москве и за МКАД. Цены на выезде по Москве в пределах МКАД — в блоке «Стоимость». Если адрес далеко от метро или за МКАД, стоимость обсудим индивидуально при записи."
 
-crosssell_items:
-  - tag: "МАССАЖ"
-    title: "Классический массаж"
-    description: "Общеукрепляющий массаж для снятия напряжения — хорошее дополнение к восстановительной программе."
-    url: "/massage/klassicheskiy/"
-    image: "/assets/image/catalog/massage.jpg"
-    price: "от 4 500 ₽"
-    duration: "60–90 мин"
-    tags:
-      - label: "КЛАССИЧЕСКИЙ"
-        url: "/massage/klassicheskiy/"
-      - label: "СПОРТИВНЫЙ"
-        url: "/massage/sportivnyy/"
-      - label: "АНТИСТРЕССОВЫЙ"
-        url: "/massage/antistress/"
-  - tag: "ТРЕНИРОВКИ"
-    title: "Функциональный тренинг"
-    description: "Персональные тренировки для укрепления тела — следующий шаг после восстановительной работы."
-    url: "/training/funkcionalnyy/"
-    image: "/assets/image/catalog/personal-trainer.jpg"
-    price: "от 4 500 ₽"
-    duration: "60 мин"
-    tags:
-      - label: "ФУНКЦИОНАЛЬНЫЙ ТРЕНИНГ"
-        url: "/training/funkcionalnyy/"
-      - label: "ЛФК"
-        url: "/training/lfk/"
-      - label: "ОСАНКА"
-        url: "/training/osanka/"
-
 page_service: "Реабилитация после эндопротезирования"
 
 seo:

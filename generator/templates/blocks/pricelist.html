@@ -25,7 +25,7 @@
               <div class="sp-svc-meta">{{ s.meta }}</div>
             </div>
             <div class="sp-svc-price">
-              {%- if s.from_price is defined %}<span class="from">от</span><span class="amount">{{ s.from_price|rub }}</span><span class="from">{{ s.list_duration }}</span>
+              {%- if s.from_price is defined %}{% if not s.single_price %}<span class="from">от</span>{% endif %}<span class="amount">{{ s.from_price|rub }}</span><span class="from">{{ s.list_duration }}</span>
               {%- else %}<span class="amount">по запросу</span>{% endif -%}
               <a href="{{ s.url }}" class="sp-svc-link">Подробнее →</a></div>
           </div>

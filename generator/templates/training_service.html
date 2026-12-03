@@ -403,44 +403,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
 <!-- ══════════════════════════════════════════
   9. ДРУГИЕ НАПРАВЛЕНИЯ
 ══════════════════════════════════════════ -->
-<section class="massage-crosssell" style="padding: var(--section-py, 80px) 0;">
-  <div class="container">
-    <div class="massage-crosssell-head">
-      <div class="eyebrow">Другие направления</div>
-      <h2 class="massage-crosssell-h2">Тренировки — часть системы</h2>
-      <p class="massage-crosssell-sub">Тренировки в сочетании с массажем и реабилитацией дают устойчивый долгосрочный результат.</p>
-    </div>
-    <div class="crosssell-tiles">
-      {% for item in crosssell_items %}
-      <div class="crosssell-tile">
-        <div class="crosssell-tile-img">
-          <img src="{{ item.image }}" alt="{{ item.title }}">
-        </div>
-        <div class="crosssell-tile-body">
-          <div class="crosssell-tile-eyebrow">{{ item.tag }}</div>
-          <div class="crosssell-tile-title">{{ item.title }}</div>
-          <div class="crosssell-tile-desc">{{ item.description }}</div>
-          {% if item.tags %}
-          <div class="crosssell-tile-tags tile-tags">
-            {%- set tags_key = 'massage' if 'массаж' in item.tag|lower else ('training' if 'тренировки' in item.tag|lower else 'rehab') %}
-            {%- for t in crosssell_tags[tags_key] %}
-            <a href="{{ t.url }}" class="{{ t.cls }}">{{ t.label }}</a>
-            {%- endfor %}
-          </div>
-          {% endif %}
-        </div>
-        <div class="crosssell-tile-action">
-          <div>
-            <div class="crosssell-tile-price">{{ item.price }}</div>
-            <div class="crosssell-tile-price-sub">{{ item.duration }}</div>
-          </div>
-          <a href="{{ item.url }}" class="btn-tile">Подробнее</a>
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
+{%- with section = svc[service].group %}{% include 'blocks/crosssell.html' %}{% endwith %}
 
 {% include 'includes/form.html' %}
 

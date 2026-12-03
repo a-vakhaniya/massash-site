@@ -5,6 +5,12 @@
 #   - факты в hero (цена «от», длительность, место)      → blocks/hero_facts.html
 #   - секция «Стоимость» на странице услуги               → blocks/price.html
 #   - прайс специалиста (группы «Массаж / Реабилитация / Тренировки») → blocks/pricelist.html
+#   - плитки «Другие направления» и три плитки на главной / vakhaniya → blocks/crosssell.html, blocks/directions.html
+#     (тексты плиток — в _crosssell.yaml, теги и цены — отсюда)
+#   - цены в карточках хабов massage/, rehab/, training/      → blocks/card_price.html
+#
+# Цена плитки раздела = самая низкая цена 60 мин у специалиста среди услуг группы (без онлайн).
+# Если у услуги одна цена на все форматы, «от» не пишется (онлайн-тренировки: «3 000 ₽»).
 #
 # Цены — числами, без пробелов и ₽: 3500 → на сайте «3 500 ₽».
 #   at   — у специалиста (м. Аэропорт), пишется без «от»
@@ -31,6 +37,12 @@ places:
   both:   {value: "м. Аэропорт", label: "или выезд на дом"}
   home:   {value: "Выезд на дом", label: "Москва и Подмосковье"}
   online: {value: "Онлайн", label: "любое место"}
+
+# Место в подписи под ценой в плитках и карточках хабов: «60 мин · м. Аэропорт»
+price_place:
+  at:     "м. Аэропорт"
+  home:   "выезд по Москве"
+  online: "онлайн"
 
 # Общие сетки цен
 grids:
@@ -98,6 +110,8 @@ groups:
 #   on_request: true — «по запросу», без цифр
 #   price_title / price_text / cta / fact_label — вместо текстов группы
 #   place: both | home | online — место в hero, если не определяется по ценам
+#   tag              — короткая подпись тега в плитках «Другие направления» (порядок = порядок здесь)
+#   pricelist: false — услуга без своей страницы: нет в прайсе специалиста и в тегах, но есть цена для карточки хаба
 services:
   # ── Реабилитация ──
   - id: rehab_insult
@@ -105,6 +119,7 @@ services:
     name: "Восстановление после инсульта"
     meta: "Программа восстановления на дому"
     url: /rehab/insult/
+    tag: "После инсульта"
     icon: pulse
     grid: rehab_home
     duration: "60–90 мин"
@@ -115,6 +130,7 @@ services:
     name: "Исправление осанки и сколиоза"
     meta: "Осанка, позвоночник, сколиоз"
     url: /rehab/osanka/
+    tag: "Осанка"
     icon: pulse
     grid: rehab
     duration: "60–90 мин"
@@ -123,6 +139,7 @@ services:
     name: "Восстановление при остеохондрозе"
     meta: "Шея, спина, поясница"
     url: /rehab/osteohondroz/
+    tag: "Остеохондроз"
     icon: pulse
     grid: rehab
     duration: "60–90 мин"
@@ -131,6 +148,7 @@ services:
     name: "Реабилитация плеча и руки после травмы"
     meta: "Плечо, локоть, запястье"
     url: /rehab/shoulder/
+    tag: "Плечо и рука"
     icon: pulse
     grid: rehab
     duration: "60–90 мин"
@@ -139,6 +157,7 @@ services:
     name: "Коррекция плоскостопия у взрослых"
     meta: "Стопа, свод, походка"
     url: /rehab/ploskostopie/
+    tag: "Плоскостопие"
     icon: pulse
     grid: rehab
     duration: "60–90 мин"
@@ -147,6 +166,7 @@ services:
     name: "Реабилитация после операции на позвоночнике"
     meta: "После операции, позвоночник"
     url: /rehab/postop/
+    tag: "После операции"
     icon: pulse
     grid: rehab
     duration: "60–90 мин"
@@ -155,6 +175,7 @@ services:
     name: "Реабилитация после переломов и растяжений"
     meta: "Переломы, связки, суставы"
     url: /rehab/perelom/
+    tag: "Переломы"
     icon: pulse
     grid: rehab
     duration: "60–90 мин"
@@ -163,6 +184,7 @@ services:
     name: "Восстановление после ЧМТ"
     meta: "Координация, память, восстановление"
     url: /rehab/cmt/
+    tag: "ЧМТ"
     icon: pulse
     grid: rehab_home
     duration: "60–90 мин"
@@ -172,6 +194,7 @@ services:
     name: "Реабилитация после эндопротезирования"
     meta: "Тазобедренный и коленный сустав"
     url: /rehab/endoprotez/
+    tag: "Эндопротез"
     icon: pulse
     grid: rehab
     duration: "60–90 мин"
@@ -180,6 +203,7 @@ services:
     name: "Онлайн-реабилитация"
     meta: "Документ, видеосвязь или очно"
     url: /rehab/programma-vosstanovleniya/
+    tag: "Онлайн"
     icon: clock
     on_request: true
 
@@ -189,6 +213,7 @@ services:
     name: "Классический массаж"
     meta: "Общеукрепляющий, расслабляющий"
     url: /massage/klassicheskiy/
+    tag: "Классический"
     icon: shield
     grid: massage
     duration: "30–90 мин"
@@ -197,6 +222,7 @@ services:
     name: "Спортивный массаж"
     meta: "Восстановление после нагрузок"
     url: /massage/sportivnyy/
+    tag: "Спортивный"
     icon: timer
     grid: massage
     duration: "30–90 мин"
@@ -205,6 +231,7 @@ services:
     name: "Лимфодренажный массаж"
     meta: "Отёки, целлюлит, тонус"
     url: /massage/limfodrenazh/
+    tag: "Лимфодренаж"
     icon: flow
     grid: massage
     duration: "30–90 мин"
@@ -213,6 +240,7 @@ services:
     name: "Антицеллюлитный массаж"
     meta: "Бёдра, живот, ягодицы"
     url: /massage/antitsellyulit/
+    tag: "Антицеллюлитный"
     icon: heart
     rows:
       - {time: "Одна зона", sub: "бёдра, живот или ягодицы, 40–50 мин", at: 3500, home: 4500}
@@ -224,6 +252,7 @@ services:
     name: "Тайский массаж"
     meta: "Суставы, растяжка, энергия"
     url: /massage/tayskiy/
+    tag: "Тайский"
     icon: arrow
     rows:
       - {time: "90 мин", sub: "полный тайский массаж, всё тело", at: 5000, home: 6000}
@@ -233,6 +262,7 @@ services:
     name: "ПИР — мягкие техники"
     meta: "Блоки, шея, спина"
     url: /massage/pir/
+    tag: "ПИР"
     icon: shield
     rows:
       - {time: "ПИР", sub: "одна-две зоны, 60–75 мин", at: 3500, home: 4500}
@@ -244,6 +274,7 @@ services:
     name: "Оздоровительный массаж"
     meta: "Профилактика, тонус, иммунитет"
     url: /massage/ozdorovitelnyy/
+    tag: "Оздоровительный"
     icon: shield
     grid: massage
     duration: "30–90 мин"
@@ -252,6 +283,7 @@ services:
     name: "Антистрессовый массаж"
     meta: "Шея, стресс, сон"
     url: /massage/antistress/
+    tag: "Антистрессовый"
     icon: cup
     grid: massage
     duration: "30–90 мин"
@@ -262,6 +294,7 @@ services:
     name: "Функциональный тренинг"
     meta: "Сила, координация, выносливость"
     url: /training/funkcionalnyy/
+    tag: "Функциональный тренинг"
     icon: clock
     on_request: true
     rows:
@@ -277,6 +310,7 @@ services:
     name: "Коррекция осанки и позвоночника"
     meta: "Спина, позвоночник, стабилизация"
     url: /training/osanka/
+    tag: "Осанка"
     icon: clock
     grid: training
     duration: "60–90 мин"
@@ -285,6 +319,7 @@ services:
     name: "ЛФК"
     meta: "Реабилитация, суставы, восстановление"
     url: /training/lfk/
+    tag: "ЛФК"
     icon: clock
     grid: training
     duration: "60–90 мин"
@@ -293,6 +328,7 @@ services:
     name: "Тренировки для снижения веса"
     meta: "Вес, кардио, метаболизм"
     url: /training/pohudenie/
+    tag: "Похудение"
     icon: clock
     grid: training
     duration: "60–90 мин"
@@ -301,6 +337,7 @@ services:
     name: "Тренировки при болях в спине"
     meta: "Поясница, шея, корсет"
     url: /training/spine/
+    tag: "Боли в спине"
     icon: clock
     grid: training
     duration: "60–90 мин"
@@ -309,6 +346,7 @@ services:
     name: "Тренировки для старшего возраста"
     meta: "55+, равновесие, активность"
     url: /training/55plus/
+    tag: "55+"
     icon: clock
     grid: training
     duration: "60–90 мин"
@@ -317,9 +355,18 @@ services:
     name: "Онлайн-тренировки"
     meta: "Zoom, WhatsApp, удалённо"
     url: /training/online/
+    tag: "Онлайн"
     icon: clock
     online: true
     rows:
       - {time: "60 мин", sub: "занятие по видеосвязи", at: 3000}
     duration: "60 мин"
     price_text: "Занятие по видеосвязи из любого места."
+  - id: training_outdoor
+    group: training
+    name: "Тренировки на свежем воздухе"
+    meta: "Парк или лес, круглый год"
+    icon: clock
+    grid: training
+    duration: "60–90 мин"
+    pricelist: false                  # своей страницы нет: только карточка на training/

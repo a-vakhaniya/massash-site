@@ -130,46 +130,6 @@ faq:
   - question: "Подходит ли программа для пожилых родственников?"
     answer: "Да, часто такие программы заказывают для родителей — с понятными инструкциями и дневником для контроля."
 
-crosssell:
-  - title: "Классический массаж"
-    url: "/massage/klassicheskiy/"
-    tag: "МАССАЖ"
-    description: "Общий расслабляющий и восстановительный массаж — для снятия напряжения и улучшения самочувствия."
-  - title: "Функциональный тренинг"
-    url: "/training/funkcionalnyy/"
-    tag: "ТРЕНИРОВКИ"
-    description: "Персональные тренировки на восстановление движения, укрепление и стабилизацию."
-
-crosssell_items:
-  - tag: "МАССАЖ"
-    title: "Классический массаж"
-    description: "Общий расслабляющий и восстановительный массаж — для снятия напряжения и улучшения самочувствия."
-    url: "/massage/klassicheskiy/"
-    image: "/assets/image/catalog/massage.jpg"
-    price: "от 4 500 ₽"
-    duration: "60–90 мин"
-    tags:
-      - label: "КЛАССИЧЕСКИЙ"
-        url: "/massage/klassicheskiy/"
-      - label: "СПОРТИВНЫЙ"
-        url: "/massage/sportivnyy/"
-      - label: "АНТИСТРЕССОВЫЙ"
-        url: "/massage/antistress/"
-  - tag: "ТРЕНИРОВКИ"
-    title: "Функциональный тренинг"
-    description: "Персональные тренировки на восстановление движения, укрепление и стабилизацию."
-    url: "/training/funkcionalnyy/"
-    image: "/assets/image/catalog/personal-trainer.jpg"
-    price: "от 4 500 ₽"
-    duration: "60 мин"
-    tags:
-      - label: "ФУНКЦИОНАЛЬНЫЙ ТРЕНИНГ"
-        url: "/training/funkcionalnyy/"
-      - label: "ЛФК"
-        url: "/training/lfk/"
-      - label: "СТАБИЛИЗАЦИЯ"
-        url: "/training/stabilizaciya/"
-
 seo:
   section: "rehab"
   page_slug: "programma-vosstanovleniya"

@@ -76,36 +76,6 @@ faq:
   - question: "Что делать если после сеанса усилилась боль?"
     answer: "Лёгкое усиление в первые сутки — допустимо, это реакция тканей. Если боль выросла значительно или появились новые симптомы — сразу сообщите мне и обратитесь к хирургу. Работаю только в безопасном диапазоне."
 
-crosssell_items:
-  - tag: "МАССАЖ"
-    title: "Классический массаж"
-    description: "Общий расслабляющий и восстановительный массаж — для снятия напряжения и улучшения самочувствия."
-    url: "/massage/klassicheskiy/"
-    image: "/assets/image/catalog/massage.jpg"
-    price: "от 4 500 ₽"
-    duration: "60–90 мин"
-    tags:
-      - label: "КЛАССИЧЕСКИЙ"
-        url: "/massage/klassicheskiy/"
-      - label: "СПОРТИВНЫЙ"
-        url: "/massage/sportivnyy/"
-      - label: "АНТИСТРЕССОВЫЙ"
-        url: "/massage/antistress/"
-  - tag: "ТРЕНИРОВКИ"
-    title: "Функциональный тренинг"
-    description: "Персональные тренировки на восстановление движения, укрепление и стабилизацию."
-    url: "/training/funkcionalnyy/"
-    image: "/assets/image/catalog/personal-trainer.jpg"
-    price: "от 4 500 ₽"
-    duration: "60 мин"
-    tags:
-      - label: "ФУНКЦИОНАЛЬНЫЙ ТРЕНИНГ"
-        url: "/training/funkcionalnyy/"
-      - label: "ЛФК"
-        url: "/training/lfk/"
-      - label: "СТАБИЛИЗАЦИЯ"
-        url: "/training/stabilizaciya/"
-
 page_service: "Реабилитация после операции на позвоночнике"
 
 seo:

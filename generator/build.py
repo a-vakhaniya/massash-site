@@ -18,7 +18,7 @@
     python generator/build.py index.html         или путь ручной страницы
 
 Файлы в content/, начинающиеся с "_", — общие данные, а не страницы.
-Они доступны во всех шаблонах под своим именем: _crosssell_tags.yaml -> crosssell_tags.
+Они доступны во всех шаблонах под своим именем: _crosssell.yaml -> crosssell.
 """
 import argparse
 import difflib
@@ -99,8 +99,23 @@ def prepare_services(shared):
         else:
             ref = next((r for r in rows if r.get('time') == '60 мин'), rows[0])
             s['from_price'] = ref.get('at', ref.get('home'))
-            s['from_text'] = 'от ' + rub(s['from_price'])
+            # одна цена на все форматы — без «от»
+            s['single_price'] = len({r[k] for r in rows for k in ('at', 'home') if k in r}) == 1
+            s['from_text'] = ('' if s['single_price'] else 'от ') + rub(s['from_price'])
             s.setdefault('list_duration', ref['time'])
+        # подпись под ценой в плитках и карточках: «60 мин · м. Аэропорт»
+        if s.get('online'):
+            where = data['price_place']['online']
+        elif s['has_at']:
+            where = data['price_place']['at']
+        elif s['has_home']:
+            where = data['price_place']['home']
+        else:
+            where = ''
+        if s.get('on_request'):
+            s['price_sub'] = s.get('duration', '') if rows else ''
+        else:
+            s['price_sub'] = ' · '.join(x for x in (s.get('list_duration', ''), where) if x)
         if s.get('place'):
             s['place'] = data['places'][s['place']]
         elif s.get('online'):
@@ -114,8 +129,14 @@ def prepare_services(shared):
         by_id[s['id']] = s
     svc_groups = {}
     for key, g in groups.items():
-        items = [s for s in data['services'] if s['group'] == key]
+        items = [s for s in data['services'] if s['group'] == key and s.get('pricelist', True)]
+        # цена плитки раздела: самая низкая цена 60 мин у специалиста (без онлайн)
+        at60 = [r['at'] for s in items if not s.get('online')
+                for r in s['rows'] if r.get('time') == '60 мин' and 'at' in r]
         svc_groups[key] = dict(g, key=key, services_list=items,
+                               tags=[s for s in items if s.get('tag')],
+                               from_text='от ' + rub(min(at60)),
+                               price_sub='60 мин · ' + data['price_place']['at'],
                                count_label=f'{len(items)} {plural(len(items), g["count_forms"])}')
     shared['svc'] = by_id
     shared['svc_groups'] = svc_groups
