@@ -202,7 +202,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
   <div class="container">
     <div class="service-hero-inner">
       <div>
-        <div class="service-hero-eyebrow">{{ hero.breadcrumb_section }} · Москва · Выезд на дом</div>
+        <div class="service-hero-eyebrow">{{ hero.breadcrumb_section }} · Москва · {% if svc[service].has_at %}м. Аэропорт и выезд на дом{% else %}Выезд на дом{% endif %}</div>
         <h1 class="service-hero-h1">{{ hero.h1 }}</h1>
         <p class="service-hero-desc">{{ hero.subtitle }}</p>
         <div class="service-hero-intro">
@@ -214,20 +214,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
           <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Записаться на сеанс</button>
           <button class="btn-outline" onclick="document.getElementById('methodology').scrollIntoView({behavior:'smooth'})">Как проходит</button>
         </div>
-        <div class="service-facts">
-          <div class="service-fact">
-            <div class="service-fact-val">{{ hero.price_from }}</div>
-            <div class="service-fact-lbl">пробная сессия</div>
-          </div>
-          <div class="service-fact">
-            <div class="service-fact-val">30–90 мин</div>
-            <div class="service-fact-lbl">длительность</div>
-          </div>
-          <div class="service-fact">
-            <div class="service-fact-val">Выезд</div>
-            <div class="service-fact-lbl">Москва, в пределах МКАД</div>
-          </div>
-        </div>
+{% include 'blocks/hero_facts.html' %}
       </div>
       <div class="service-hero-img">
         <img src="{{ hero.image }}" alt="{{ hero.h1 }} — Александр Вахания">
@@ -289,31 +276,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
 <!-- ══════════════════════════════════════════
   5. СТОИМОСТЬ
 ══════════════════════════════════════════ -->
-<section class="service-price" id="price">
-  <div class="container">
-    <div class="eyebrow">Стоимость</div>
-    <div class="service-price-inner">
-      <div>
-        <h2 class="service-price-h2">Стоимость работы</h2>
-        <p class="service-price-sub">{{ price_note }}</p>
-        <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">{{ price_cta }}</button>
-      </div>
-      <div>
-        <div class="price-table">
-          {% for item in price_rows %}
-          <div class="price-table-row">
-            <div>
-              <div class="price-table-time">{{ item.label }}</div>
-              <div class="price-table-from">{{ item.sublabel }}</div>
-            </div>
-            <div class="price-table-amount">{{ item.value }}</div>
-          </div>
-          {% endfor %}
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+{% include 'blocks/price.html' %}
 
 {% include 'includes/specialist.html' %}
 

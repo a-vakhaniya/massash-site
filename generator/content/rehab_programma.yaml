@@ -1,6 +1,7 @@
 section: "rehab"
 template: "rehab_programma.html"
 output_path: rehab/programma-vosstanovleniya/index.html
+service: rehab_programma  # id услуги в _services.yaml (цены, hero, прайс)
 booking_title: "Записаться на программу восстановления"  # заголовок блока записи (H2), полная фраза
 wa_service: "программа восстановления"  # короткое название услуги для текста WhatsApp
 

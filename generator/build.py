@@ -41,7 +41,7 @@ SKIP_DIRS = {'generator', '_archive', '.git', '.claude', '.kilo', '.gigacode', '
 # Версия общих файлов стилей и скриптов (?v=...). Меняйте её после правки
 # css/main.css, css/legal.css или js/main.js — браузеры посетителей загрузят новые файлы.
 # build.py проставляет её на всех страницах сайта, включая ручные.
-ASSET_VERSION = '20261202'
+ASSET_VERSION = '20261203'
 ASSET_RE = re.compile(r'(/(?:css/main\.css|css/legal\.css|js/main\.js)\?v=)\d+')
 
 BLOCK_RE = re.compile(
@@ -63,6 +63,62 @@ def load_shared():
         name = os.path.splitext(os.path.basename(path))[0].lstrip('_')
         shared[name] = load_yaml(path)
     return shared
+
+
+def rub(n):
+    """3500 -> '3 500 ₽' (обычный пробел, как на сайте)."""
+    return f'{int(n):,}'.replace(',', ' ') + ' ₽'
+
+
+def plural(n, forms):
+    if n % 10 == 1 and n % 100 != 11:
+        return forms[0]
+    if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14:
+        return forms[1]
+    return forms[2]
+
+
+def prepare_services(shared):
+    """_services.yaml -> svc (услуга по id) и svc_groups (группы прайса специалиста)."""
+    data = shared.get('services')
+    if not data:
+        return
+    groups = data['groups']
+    by_id = {}
+    for s in data['services']:
+        g = groups[s['group']]
+        for key in ('price_title', 'price_text', 'cta', 'fact_label'):
+            s.setdefault(key, g[key])
+        rows = s.get('rows') or data['grids'].get(s.get('grid'), [])
+        s['rows'] = rows
+        s['has_at'] = any('at' in r for r in rows)
+        s['has_home'] = any('home' in r for r in rows)
+        s['two_cols'] = s['has_at'] and s['has_home']
+        if s.get('on_request') or not rows:
+            s['from_text'] = 'по запросу'
+        else:
+            ref = next((r for r in rows if r.get('time') == '60 мин'), rows[0])
+            s['from_price'] = ref.get('at', ref.get('home'))
+            s['from_text'] = 'от ' + rub(s['from_price'])
+            s.setdefault('list_duration', ref['time'])
+        if s.get('place'):
+            s['place'] = data['places'][s['place']]
+        elif s.get('online'):
+            s['place'] = data['places']['online']
+        elif s['has_at']:
+            s['place'] = data['places']['both']
+        else:
+            s['place'] = data['places']['home']
+        if s['id'] in by_id:
+            raise ValueError(f'_services.yaml: id {s["id"]} повторяется')
+        by_id[s['id']] = s
+    svc_groups = {}
+    for key, g in groups.items():
+        items = [s for s in data['services'] if s['group'] == key]
+        svc_groups[key] = dict(g, key=key, services_list=items,
+                               count_label=f'{len(items)} {plural(len(items), g["count_forms"])}')
+    shared['svc'] = by_id
+    shared['svc_groups'] = svc_groups
 
 
 def yaml_pages():
@@ -119,7 +175,7 @@ def render_hand_page(env, shared, rel_path):
         name, params = m.group(2), dict(PARAM_RE.findall(m.group(3)))
         context = dict(shared)
         context.update(params)
-        block = env.get_template(f'blocks/{name}.html').render(**context)
+        block = env.get_template(f'blocks/{name}.html').render(**context).strip('\n')
         return f'{m.group(1)}\n{block}\n{m.group(5)}'
 
     return rel_path, BLOCK_RE.sub(replace, html)
@@ -152,7 +208,9 @@ def main():
     args = ap.parse_args()
 
     env = Environment(loader=FileSystemLoader(TEMPLATE_DIR), autoescape=False)
+    env.filters['rub'] = rub
     shared = load_shared()
+    prepare_services(shared)
     shared['asset_version'] = ASSET_VERSION
 
     all_yaml = yaml_pages()

@@ -1,5 +1,6 @@
 section: "training"
 output_path: training/online/index.html
+service: training_online  # id услуги в _services.yaml (цены, hero, прайс)
 booking_title: "Записаться на онлайн-тренировки"  # заголовок блока записи (H2), полная фраза
 wa_service: "онлайн-тренировки"  # короткое название услуги для текста WhatsApp
 
@@ -17,13 +18,6 @@ hero:
   breadcrumb_section: "Тренировки"
   breadcrumb_section_url: "/training/"
   breadcrumb_page: "Онлайн-тренировки"
-  stats:
-    - value: "от 3 500 ₽"
-      label: "стоимость занятия"
-    - value: "45–60 мин"
-      label: "длительность"
-    - value: "Онлайн"
-      label: "любое место"
 
 intro:
   text: |
@@ -103,19 +97,6 @@ methodology:
     - number: "04"
       title: "Заминка и обратная связь"
       description: "Растяжка и разбор тренировки. Даю задание на дни между занятиями."
-
-price_note: "Пробное занятие — 2 500 ₽. Разовое занятие — от 3 500 ₽. Блок 10 занятий — 30 000 ₽."
-price_cta: "Записаться на занятие"
-price_rows:
-  - label: "Пробное занятие"
-    sublabel: "Знакомство, оценка уровня, первая тренировка — 45–60 мин"
-    value: "2 500 ₽"
-  - label: "Разовое занятие"
-    sublabel: "Персональная программа, контроль техники онлайн"
-    value: "от 3 500 ₽"
-  - label: "Блок 10 занятий"
-    sublabel: "Оплата за курс — экономия 5 000 ₽"
-    value: "30 000 ₽"
 
 faqs:
   - question: "Что нужно для онлайн-тренировки?"

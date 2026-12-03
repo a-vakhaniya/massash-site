@@ -1,0 +1,16 @@
+        <div class="service-facts">{% set s = svc[service] %}
+          <div class="service-fact">
+            <div class="service-fact-val">{% if s.from_price is defined %}{{ s.from_text }}{% else %}По запросу{% endif %}</div>
+            <div class="service-fact-lbl">{{ s.fact_label }}</div>
+          </div>
+          <div class="service-fact">
+            <div class="service-fact-val">{{ s.duration }}</div>
+            <div class="service-fact-lbl">длительность</div>
+          </div>
+          <div class="service-fact">
+            <div class="service-fact-val">{{ s.place.value }}</div>
+            <div class="service-fact-lbl">{{ s.place.label }}</div>
+          </div>
+        </div>
+{#- Факты в hero: цена «от», длительность, место. Данные: content/_services.yaml.
+    Параметр: service — id услуги. -#}

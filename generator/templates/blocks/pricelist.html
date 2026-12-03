@@ -1,0 +1,40 @@
+{#- Прайс специалиста: группы «Массаж / Реабилитация / Тренировки» и сноска.
+    Данные: content/_services.yaml.
+    Параметр: section — massage | rehab | training. Группа раздела идёт первой и раскрыта.
+    Без параметра (или другой раздел) — первым идёт «Массаж». -#}
+{%- set sp_first = section if section in ['rehab', 'training'] else 'massage' -%}
+{%- set sp_order = [sp_first] + (['massage', 'rehab', 'training']|reject('equalto', sp_first)|list) -%}
+{%- for key in sp_order %}
+{%- set g = svc_groups[key] %}
+      <!-- Группа: {{ g.title }} -->
+      <div class="sp-svc-group{% if loop.first %} open{% endif %}">
+        <button class="sp-svc-group-header" onclick="toggleSvcGroup(this)">
+          <div class="sp-svc-group-icon{% if g.terra %} terra{% endif %}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">{{ services.icons[g.icon] }}</svg>
+          </div>
+          <span class="sp-svc-group-title">{{ g.title }}</span>
+          <span class="sp-svc-group-count">{{ g.count_label }}</span>
+          <span class="sp-svc-group-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+        </button>
+        <div class="sp-svc-group-body">
+{%- for s in g.services_list %}
+          <div class="sp-svc-item">
+            <div class="sp-svc-icon{% if g.terra %} terra{% endif %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">{{ services.icons[s.icon] }}</svg></div>
+            <div class="sp-svc-info">
+              <div class="sp-svc-name">{{ s.name }}</div>
+              <div class="sp-svc-meta">{{ s.meta }}</div>
+            </div>
+            <div class="sp-svc-price">
+              {%- if s.from_price is defined %}<span class="from">от</span><span class="amount">{{ s.from_price|rub }}</span><span class="from">{{ s.list_duration }}</span>
+              {%- else %}<span class="amount">по запросу</span>{% endif -%}
+              <a href="{{ s.url }}" class="sp-svc-link">Подробнее →</a></div>
+          </div>
+{%- endfor %}
+        </div>
+      </div>
+{%- endfor %}
+
+      <div class="sp-svc-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        {{ services.pricelist_note }}
+      </div>

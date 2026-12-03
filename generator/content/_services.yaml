@@ -1,0 +1,325 @@
+# ═══════════════════════════════════════════════════════════════════
+# ЦЕНЫ И УСЛУГИ — единственный источник для всего сайта
+# ═══════════════════════════════════════════════════════════════════
+# Отсюда берутся:
+#   - факты в hero (цена «от», длительность, место)      → blocks/hero_facts.html
+#   - секция «Стоимость» на странице услуги               → blocks/price.html
+#   - прайс специалиста (группы «Массаж / Реабилитация / Тренировки») → blocks/pricelist.html
+#
+# Цены — числами, без пробелов и ₽: 3500 → на сайте «3 500 ₽».
+#   at   — у специалиста (м. Аэропорт), пишется без «от»
+#   home — выезд (Москва, в пределах МКАД), пишется с «от»
+# Нет ключа — нет такого формата (в таблице будет «—»).
+#
+# Цена «от» в hero и прайсе специалиста — строка «60 мин» (у специалиста,
+# а если приёма у специалиста нет — на выезде). Если строки «60 мин» нет —
+# первая строка таблицы.
+#
+# После правки: python generator/build.py   (проверка: --check)
+
+home_note: "Цены на выезде — для Москвы в пределах МКАД. Выезжаю и за МКАД: если адрес далеко от метро или за МКАД, стоимость обсудим при записи."
+
+pricelist_note: "Цены «от» — за 60 минут у специалиста на м. Аэропорт; восстановление после инсульта и ЧМТ — только с выездом. Цены на выезде по Москве — на странице услуги. За МКАД выезжаю, стоимость обсудим при записи."
+
+# Шапка колонок таблицы цен
+columns:
+  at:   {title: "У специалиста", sub: "м. Аэропорт"}
+  home: {title: "Выезд", sub: "в пределах МКАД"}
+
+# Факт «место» в hero
+places:
+  both:   {value: "м. Аэропорт", label: "или выезд на дом"}
+  home:   {value: "Выезд на дом", label: "Москва и Подмосковье"}
+  online: {value: "Онлайн", label: "любое место"}
+
+# Общие сетки цен
+grids:
+  massage:
+    - {time: "30 мин", sub: "зональный сеанс",   at: 2000}
+    - {time: "60 мин", sub: "стандартный сеанс", at: 3500, home: 4500}
+    - {time: "90 мин", sub: "расширенный сеанс", at: 5000, home: 6000}
+  rehab:
+    - {time: "60 мин", sub: "сеанс", at: 4000, home: 4500}
+    - {time: "90 мин", sub: "сеанс", at: 5000, home: 6000}
+  rehab_home:
+    - {time: "60 мин", sub: "сеанс на дому", home: 4500}
+    - {time: "90 мин", sub: "сеанс на дому", home: 6000}
+  training:
+    - {time: "60 мин", sub: "занятие", at: 4000, home: 4500}
+    - {time: "90 мин", sub: "занятие", at: 5000, home: 6000}
+
+# Иконки (содержимое <svg viewBox="0 0 24 24">)
+icons:
+  pulse:  '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>'
+  clock:  '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'
+  timer:  '<circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>'
+  flow:   '<path d="M4.93 4.93A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10 10 10 0 0 0-10-10 10 10 0 0 0-5.07 1.38"/><polyline points="3 8 4.93 4.93 8 6"/>'
+  heart:  '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>'
+  arrow:  '<path d="M5 12h14M12 5l7 7-7 7"/>'
+  cup:    '<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>'
+
+# Группы прайса специалиста и тексты у таблицы цен.
+# На странице своя группа идёт первой и раскрыта, остальные — в порядке ниже.
+groups:
+  massage:
+    title: "Массаж"
+    icon: shield
+    terra: false
+    count_forms: ["услуга", "услуги", "услуг"]
+    price_title: "Стоимость сеанса"
+    price_text: "Цена зависит от длительности и от того, где проходит сеанс: у меня на м. Аэропорт или у вас дома."
+    cta: "Записаться на сеанс"
+    fact_label: "стоимость сеанса"
+  rehab:
+    title: "Реабилитация"
+    icon: pulse
+    terra: true
+    count_forms: ["программа", "программы", "программ"]
+    price_title: "Стоимость работы"
+    price_text: "Цена зависит от длительности и от того, где проходит сеанс: у меня на м. Аэропорт или у вас дома."
+    cta: "Записаться на сеанс"
+    fact_label: "стоимость сеанса"
+  training:
+    title: "Тренировки"
+    icon: clock
+    terra: true
+    count_forms: ["формат", "формата", "форматов"]
+    price_title: "Стоимость занятия"
+    price_text: "Цена зависит от длительности и от того, где проходит занятие: у меня на м. Аэропорт или у вас дома."
+    cta: "Записаться на занятие"
+    fact_label: "стоимость занятия"
+
+# Услуги. id = имя yaml страницы (или условное имя для ручной страницы).
+# Порядок внутри группы = порядок в прайсе специалиста.
+#   grid / rows      — сетка цен (общая или своя)
+#   duration         — длительность в hero
+#   list_duration    — подпись к цене «от» в прайсе специалиста (по умолчанию — время строки «от»)
+#   on_request: true — «по запросу», без цифр
+#   price_title / price_text / cta / fact_label — вместо текстов группы
+#   place: both | home | online — место в hero, если не определяется по ценам
+services:
+  # ── Реабилитация ──
+  - id: rehab_insult
+    group: rehab
+    name: "Восстановление после инсульта"
+    meta: "Программа восстановления на дому"
+    url: /rehab/insult/
+    icon: pulse
+    grid: rehab_home
+    duration: "60–90 мин"
+    price_title: "Стоимость сеанса"
+    price_text: "Сеансы проходят у вас дома: вашему близкому не нужно никуда ехать."
+  - id: rehab_osanka
+    group: rehab
+    name: "Исправление осанки и сколиоза"
+    meta: "Осанка, позвоночник, сколиоз"
+    url: /rehab/osanka/
+    icon: pulse
+    grid: rehab
+    duration: "60–90 мин"
+  - id: rehab_osteohondroz
+    group: rehab
+    name: "Восстановление при остеохондрозе"
+    meta: "Шея, спина, поясница"
+    url: /rehab/osteohondroz/
+    icon: pulse
+    grid: rehab
+    duration: "60–90 мин"
+  - id: rehab_shoulder
+    group: rehab
+    name: "Реабилитация плеча и руки после травмы"
+    meta: "Плечо, локоть, запястье"
+    url: /rehab/shoulder/
+    icon: pulse
+    grid: rehab
+    duration: "60–90 мин"
+  - id: rehab_ploskostopie
+    group: rehab
+    name: "Коррекция плоскостопия у взрослых"
+    meta: "Стопа, свод, походка"
+    url: /rehab/ploskostopie/
+    icon: pulse
+    grid: rehab
+    duration: "60–90 мин"
+  - id: rehab_postop
+    group: rehab
+    name: "Реабилитация после операции на позвоночнике"
+    meta: "После операции, позвоночник"
+    url: /rehab/postop/
+    icon: pulse
+    grid: rehab
+    duration: "60–90 мин"
+  - id: rehab_perelom
+    group: rehab
+    name: "Реабилитация после переломов и растяжений"
+    meta: "Переломы, связки, суставы"
+    url: /rehab/perelom/
+    icon: pulse
+    grid: rehab
+    duration: "60–90 мин"
+  - id: rehab_cmt
+    group: rehab
+    name: "Восстановление после ЧМТ"
+    meta: "Координация, память, восстановление"
+    url: /rehab/cmt/
+    icon: pulse
+    grid: rehab_home
+    duration: "60–90 мин"
+    price_text: "Сеансы проходят у вас дома: вашему близкому не нужно никуда ехать."
+  - id: rehab_endoprotez
+    group: rehab
+    name: "Реабилитация после эндопротезирования"
+    meta: "Тазобедренный и коленный сустав"
+    url: /rehab/endoprotez/
+    icon: pulse
+    grid: rehab
+    duration: "60–90 мин"
+  - id: rehab_programma
+    group: rehab
+    name: "Онлайн-реабилитация"
+    meta: "Документ, видеосвязь или очно"
+    url: /rehab/programma-vosstanovleniya/
+    icon: clock
+    on_request: true
+
+  # ── Массаж ──
+  - id: massage_klassicheskiy
+    group: massage
+    name: "Классический массаж"
+    meta: "Общеукрепляющий, расслабляющий"
+    url: /massage/klassicheskiy/
+    icon: shield
+    grid: massage
+    duration: "30–90 мин"
+  - id: massage_sportivnyy
+    group: massage
+    name: "Спортивный массаж"
+    meta: "Восстановление после нагрузок"
+    url: /massage/sportivnyy/
+    icon: timer
+    grid: massage
+    duration: "30–90 мин"
+  - id: massage_limfodrenazh
+    group: massage
+    name: "Лимфодренажный массаж"
+    meta: "Отёки, целлюлит, тонус"
+    url: /massage/limfodrenazh/
+    icon: flow
+    grid: massage
+    duration: "30–90 мин"
+  - id: massage_antitsellyulit
+    group: massage
+    name: "Антицеллюлитный массаж"
+    meta: "Бёдра, живот, ягодицы"
+    url: /massage/antitsellyulit/
+    icon: heart
+    rows:
+      - {time: "Одна зона", sub: "бёдра, живот или ягодицы, 40–50 мин", at: 3500, home: 4500}
+      - {time: "Несколько зон", sub: "комплексная проработка, 75–90 мин", at: 4500, home: 5500}
+    duration: "40–90 мин"
+    list_duration: "40–50 мин"
+  - id: massage_tayskiy
+    group: massage
+    name: "Тайский массаж"
+    meta: "Суставы, растяжка, энергия"
+    url: /massage/tayskiy/
+    icon: arrow
+    rows:
+      - {time: "90 мин", sub: "полный тайский массаж, всё тело", at: 5000, home: 6000}
+    duration: "90 мин"
+  - id: massage_pir
+    group: massage
+    name: "ПИР — мягкие техники"
+    meta: "Блоки, шея, спина"
+    url: /massage/pir/
+    icon: shield
+    rows:
+      - {time: "ПИР", sub: "одна-две зоны, 60–75 мин", at: 3500, home: 4500}
+      - {time: "ПИР + массаж", sub: "комплексный сеанс, 75–90 мин", at: 4000, home: 5000}
+    duration: "60–90 мин"
+    list_duration: "60–75 мин"
+  - id: massage_ozdorovitelnyy
+    group: massage
+    name: "Оздоровительный массаж"
+    meta: "Профилактика, тонус, иммунитет"
+    url: /massage/ozdorovitelnyy/
+    icon: shield
+    grid: massage
+    duration: "30–90 мин"
+  - id: massage_antistress
+    group: massage
+    name: "Антистрессовый массаж"
+    meta: "Шея, стресс, сон"
+    url: /massage/antistress/
+    icon: cup
+    grid: massage
+    duration: "30–90 мин"
+
+  # ── Тренировки ──
+  - id: training_funkcionalnyy
+    group: training
+    name: "Функциональный тренинг"
+    meta: "Сила, координация, выносливость"
+    url: /training/funkcionalnyy/
+    icon: clock
+    on_request: true
+    rows:
+      - {time: "60 мин", sub: "персональная тренировка", text: "по запросу"}
+    duration: "60 мин"
+    price_title: "Стоимость тренировки"
+    price_text: "Формат и стоимость подбираю под вашу задачу и называю при записи."
+    cta: "Записаться на тренировку"
+    fact_label: "стоимость тренировки"
+    place: both                       # у специалиста и выезд (цены по запросу)
+  - id: training_osanka
+    group: training
+    name: "Коррекция осанки и позвоночника"
+    meta: "Спина, позвоночник, стабилизация"
+    url: /training/osanka/
+    icon: clock
+    grid: training
+    duration: "60–90 мин"
+  - id: training_lfk
+    group: training
+    name: "ЛФК"
+    meta: "Реабилитация, суставы, восстановление"
+    url: /training/lfk/
+    icon: clock
+    grid: training
+    duration: "60–90 мин"
+  - id: training_pohudenie
+    group: training
+    name: "Тренировки для снижения веса"
+    meta: "Вес, кардио, метаболизм"
+    url: /training/pohudenie/
+    icon: clock
+    grid: training
+    duration: "60–90 мин"
+  - id: training_spine
+    group: training
+    name: "Тренировки при болях в спине"
+    meta: "Поясница, шея, корсет"
+    url: /training/spine/
+    icon: clock
+    grid: training
+    duration: "60–90 мин"
+  - id: training_55plus
+    group: training
+    name: "Тренировки для старшего возраста"
+    meta: "55+, равновесие, активность"
+    url: /training/55plus/
+    icon: clock
+    grid: training
+    duration: "60–90 мин"
+  - id: training_online
+    group: training
+    name: "Онлайн-тренировки"
+    meta: "Zoom, WhatsApp, удалённо"
+    url: /training/online/
+    icon: clock
+    online: true
+    rows:
+      - {time: "60 мин", sub: "занятие по видеосвязи", at: 3000}
+    duration: "60 мин"
+    price_text: "Занятие по видеосвязи из любого места."

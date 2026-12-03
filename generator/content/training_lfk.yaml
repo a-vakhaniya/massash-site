@@ -1,5 +1,6 @@
 section: "training"
 output_path: training/lfk/index.html
+service: training_lfk  # id услуги в _services.yaml (цены, hero, прайс)
 booking_title: "Записаться на ЛФК"  # заголовок блока записи (H2), полная фраза
 wa_service: "ЛФК"  # короткое название услуги для текста WhatsApp
 
@@ -17,13 +18,6 @@ hero:
   breadcrumb_section: "Тренировки"
   breadcrumb_section_url: "/training/"
   breadcrumb_page: "ЛФК"
-  stats:
-    - value: "от 4 500 ₽"
-      label: "стоимость занятия"
-    - value: "60 мин"
-      label: "длительность"
-    - value: "Выезд"
-      label: "м. Аэропорт, Москва"
 
 intro:
   text: |
@@ -103,19 +97,6 @@ methodology:
     - number: "04"
       title: "Домашнее задание"
       description: "Между занятиями — простые упражнения для самостоятельной работы. Прогресс идёт быстрее когда занимаетесь каждый день."
-
-price_note: "Разовое занятие — от 4 500 ₽. Курс 8 занятий — от 32 000 ₽."
-price_cta: "Записаться на занятие"
-price_rows:
-  - label: "Разовое занятие"
-    sublabel: "60 мин"
-    value: "от 4 500 ₽"
-  - label: "Курс 8 занятий"
-    sublabel: "2 раза в неделю"
-    value: "от 32 000 ₽"
-  - label: "Курс 12 занятий"
-    sublabel: "3 раза в неделю"
-    value: "от 45 000 ₽"
 
 faqs:
   - question: "Чем ЛФК отличается от обычных тренировок?"

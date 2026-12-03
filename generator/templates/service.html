@@ -53,20 +53,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
           <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Записаться на сеанс</button>
           <button class="btn-outline" onclick="document.getElementById('process').scrollIntoView({behavior:'smooth'})">Как проходит</button>
         </div>
-        <div class="service-facts">
-          <div class="service-fact">
-            <div class="service-fact-val">{{ price_items[0].price }}</div>
-            <div class="service-fact-lbl">стоимость сеанса</div>
-          </div>
-          <div class="service-fact">
-            <div class="service-fact-val">60–90 мин</div>
-            <div class="service-fact-lbl">длительность</div>
-          </div>
-          <div class="service-fact">
-            <div class="service-fact-val">Выезд</div>
-            <div class="service-fact-lbl">м. Аэропорт, Москва</div>
-          </div>
-        </div>
+{% include 'blocks/hero_facts.html' %}
       </div>
       <div class="service-hero-img">
         <img src="{{ hero_photo }}" alt="{{ h1 }} — Александр Вахания">
@@ -171,30 +158,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
 <!-- ══════════════════════════════════════════
   5. СТОИМОСТЬ СЕАНСА
 ══════════════════════════════════════════ -->
-<section class="service-price" id="price">
-  <div class="container">
-    <div class="eyebrow">Стоимость</div>
-    <div class="service-price-inner">
-      <div>
-        <h2 class="service-price-h2">Стоимость сеанса</h2>
-        <p class="service-price-sub">Цена зависит от зоны работы и длительности. Точную стоимость уточняю при записи — после обсуждения Вашего запроса.</p>
-        <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Записаться на сеанс</button>
-      </div>
-      <div>
-        <div class="price-table">
-          {% for item in price_items %}
-          <div class="price-table-row">
-            <div>
-              <div class="price-table-time">{{ item.name }}</div>
-            </div>
-            <div class="price-table-amount">{{ item.price }}</div>
-          </div>
-          {% endfor %}
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+{% include 'blocks/price.html' %}
 
 {% include 'includes/specialist.html' %}
 

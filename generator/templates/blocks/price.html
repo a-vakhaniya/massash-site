@@ -1,0 +1,50 @@
+{#- Секция «Стоимость» на странице услуги. Данные: content/_services.yaml.
+    Параметр: service — id услуги.
+    Две колонки (у специалиста / выезд), если у услуги есть оба формата; иначе одна. -#}
+{%- set s = svc[service] -%}
+<section class="service-price" id="price">
+  <div class="container">
+    <div class="eyebrow">Стоимость</div>
+    <div class="service-price-inner">
+      <div>
+        <h2 class="service-price-h2">{{ s.price_title }}</h2>
+        <p class="service-price-sub">{{ s.price_text }}</p>
+        <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">{{ s.cta }}</button>
+      </div>
+      <div>
+        <div class="price-table{% if s.two_cols %} price-table--2col{% endif %}">
+{%- if s.two_cols %}
+          <div class="price-table-head">
+            <div></div>
+            <div class="price-table-col">{{ services.columns.at.title }}<span>{{ services.columns.at.sub }}</span></div>
+            <div class="price-table-col">{{ services.columns.home.title }}<span>{{ services.columns.home.sub }}</span></div>
+          </div>
+{%- endif %}
+{%- for r in s.rows %}
+          <div class="price-table-row">
+            <div>
+              <div class="price-table-time">{{ r.time }}</div>
+{%- if r.sub %}
+              <div class="price-table-from">{{ r.sub }}</div>
+{%- endif %}
+            </div>
+{%- if s.two_cols %}
+            {% if r.at %}<div class="price-table-amount">{{ r.at|rub }}</div>{% else %}<div class="price-table-amount price-table-none">—</div>{% endif %}
+            {% if r.home %}<div class="price-table-amount">от {{ r.home|rub }}</div>{% else %}<div class="price-table-amount price-table-none">—</div>{% endif %}
+{%- elif r.text %}
+            <div class="price-table-amount">{{ r.text }}</div>
+{%- elif r.at %}
+            <div class="price-table-amount">{{ r.at|rub }}</div>
+{%- else %}
+            <div class="price-table-amount">от {{ r.home|rub }}</div>
+{%- endif %}
+          </div>
+{%- endfor %}
+        </div>
+{%- if s.has_home %}
+        <p class="price-table-note">{{ services.home_note }}</p>
+{%- endif %}
+      </div>
+    </div>
+  </div>
+</section>
