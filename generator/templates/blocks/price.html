@@ -43,6 +43,9 @@
         </div>
 {%- if s.has_home %}
         <p class="price-table-note">{{ services.home_note }}</p>
+{%- if services.groups[s.group].table_note %}
+        <p class="price-table-note">{{ services.table_note }}</p>
+{%- endif %}
 {%- endif %}
       </div>
     </div>

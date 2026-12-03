@@ -162,8 +162,52 @@ def pick_template(data):
     return 'service.html'
 
 
+def shared_faq_answer(shared, item_id, section=None, lead=None, extra=None, da=None, table=None):
+    """Ответ общего вопроса из _faq_shared.yaml.
+    Для visit на страницах массажа и реабилитации (группы с table_note: true)
+    добавляется текст про массажный стол; table="yes"/"no" включает/выключает его явно.
+    lead  — своя фраза страницы перед общим текстом (тогда начальное «Да, » общего текста убирается);
+    da="no" — убрать начальное «Да, » без своей фразы;
+    extra — своя фраза страницы после общего текста."""
+    answer = shared['faq_shared'][item_id]['a']
+    if (lead or da == 'no') and answer.startswith('Да, '):
+        answer = answer[4].upper() + answer[5:]
+    if lead:
+        answer = lead + ' ' + answer
+    services = shared.get('services') or {}
+    group = (services.get('groups') or {}).get(section) or {}
+    with_table = group.get('table_note') if table is None else table == 'yes'
+    if item_id == 'visit' and with_table:
+        answer += ' ' + services['table_note']
+    if extra:
+        answer += ' ' + extra
+    return answer
+
+
+def expand_shared_faq(data, shared):
+    """Строки «- shared: <id>» в списке FAQ страницы -> вопрос и ответ из _faq_shared.yaml.
+    Ключи пишутся в обоих вариантах шаблонов: q/a и question/answer."""
+    section = None
+    if data.get('service') and data['service'] in shared.get('svc', {}):
+        section = shared['svc'][data['service']]['group']
+    for key in ('faq', 'faqs'):
+        items = data.get(key)
+        if not items:
+            continue
+        for i, item in enumerate(items):
+            if not isinstance(item, dict) or 'shared' not in item:
+                continue
+            item_id = item['shared']
+            if item_id not in shared.get('faq_shared', {}):
+                raise ValueError(f'{data.get("output_path")}: нет вопроса {item_id} в _faq_shared.yaml')
+            q = item.get('q') or item.get('question') or shared['faq_shared'][item_id]['q']
+            a = shared_faq_answer(shared, item_id, section)
+            items[i] = {'q': q, 'a': a, 'question': q, 'answer': a}
+
+
 def render_yaml_page(env, shared, name):
     data = load_yaml(os.path.join(CONTENT_DIR, f'{name}.yaml'))
+    expand_shared_faq(data, shared)
     context = dict(shared)
     context.update(data)
     html = env.get_template(pick_template(data)).render(**context)
@@ -231,6 +275,7 @@ def main():
     env = Environment(loader=FileSystemLoader(TEMPLATE_DIR), autoescape=False)
     env.filters['rub'] = rub
     shared = load_shared()
+    env.globals['shared_faq_answer'] = lambda item_id, **kw: shared_faq_answer(shared, item_id, **kw)
     prepare_services(shared)
     shared['asset_version'] = ASSET_VERSION
 
