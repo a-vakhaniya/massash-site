@@ -38,11 +38,13 @@ TEMPLATE_DIR = os.path.join(SCRIPT_DIR, 'templates')
 # Папки, где ручные страницы не ищем
 SKIP_DIRS = {'generator', '_archive', '.git', '.claude', '.kilo', '.gigacode', 'assets', 'node_modules'}
 
-# Версия общих файлов стилей и скриптов (?v=...). Меняйте её после правки
-# css/variables.css, css/main.css, css/legal.css или js/main.js — браузеры посетителей загрузят новые файлы.
+# Версия общих файлов стилей, скриптов и иконок сайта (?v=...). Меняйте её после правки
+# css/variables.css, css/main.css, css/legal.css, js/main.js или favicon (favicon.svg, favicon-32.png,
+# apple-touch-icon.png) — браузеры посетителей загрузят новые файлы.
 # build.py проставляет её на всех страницах сайта, включая ручные.
-ASSET_VERSION = '2026120403'
-ASSET_RE = re.compile(r'(/(?:css/variables\.css|css/main\.css|css/legal\.css|js/main\.js)\?v=)\d+')
+ASSET_VERSION = '2026120404'
+ASSET_RE = re.compile(r'(/(?:css/variables\.css|css/main\.css|css/legal\.css|js/main\.js'
+                      r'|assets/image/favicon\.svg|assets/image/favicon-32\.png|assets/image/apple-touch-icon\.png)\?v=)\d+')
 
 BLOCK_RE = re.compile(
     r'(<!-- @block (\w+)((?:\s+\w+="[^"]*")*)\s*-->)(.*?)(<!-- @endblock -->)',

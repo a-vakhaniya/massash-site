@@ -301,3 +301,11 @@
   header nav { display: flex; flex-wrap: wrap; gap: 8px 16px; width: 100%; }
   header nav a { margin-left: 0; }
 }
+
+/* Верхняя строка privacy.html и oferta.html: телефон не переносится посреди номера */
+.topbar { gap: 12px; }
+.topbar > span:last-child { white-space: nowrap; }
+
+/* Знак в шапке privacy.html и oferta.html — тот же, что в шапке сайта */
+header .logo { display: inline-flex; align-items: center; }
+header .logo-mark { display: block; height: 40px; width: auto; margin-right: 8px; }

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 104 139">
+  <defs>
+    <g id="v"><rect x="41" width="18" height="12.8" rx="2.6"/><rect x="37.9" y="3.4" width="24.2" height="6"/><circle cx="37.9" cy="6.4" r="4.3"/><circle cx="62.1" cy="6.4" r="4.3"/></g>
+    <path id="l" d="M25.5 20.5C32.5 19.8 38.5 20.2 41.8 22.8 45.8 26 47.5 32 48 38.2 41 38.6 33 37 29 32.2 26.6 29 25.5 25 25.5 20.5Z"/>
+    <g id="h" fill="none" stroke="#7fb08f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.2 68.5C1.5 80 0 96 6 106 11 115 22 121 28.5 125.5 31 127.5 32 130 32.3 132"/>
+      <path d="M10.4 75C10.6 81 10.6 87 11 91 11.5 93.5 14.5 93.5 17 96 22 101 30 109 37 116 42 121 45.2 127 45.2 133V136"/>
+      <path d="M14.3 97.5C16 103 18.5 109 20.8 114"/>
+    </g>
+  </defs>
+  <g fill="#3D7A6B" stroke="#7fb08f" stroke-width="2.6" stroke-linejoin="round">
+    <path d="M50 2.5C44 8 41.5 12 41.5 16.5 41.5 21 45 24.5 50 27 55 24.5 58.5 21 58.5 16.5 58.5 12 56 8 50 2.5Z"/><use href="#l"/><use href="#l" transform="matrix(-1 0 0 1 100 0)"/>
+  </g>
+  <path d="M50 14V38M35 29L43 35.5M65 29L57 35.5M50 37C50 41 46.5 42 46.5 46M50 37C50 41 53.5 42 53.5 46" fill="none" stroke="#7fb08f" stroke-width="2.6" stroke-linecap="round"/>
+  <g fill="#7fb08f">
+    <use href="#v" y="45.5"/><use href="#v" y="61.5"/><use href="#v" y="77.5"/><use href="#v" y="93.5"/>
+    <path d="M44.5 111.5H55.5L50 120Z" stroke="#7fb08f" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <use href="#h"/><use href="#h" transform="matrix(-1 0 0 1 100 0)"/>
+</svg>

@@ -516,8 +516,10 @@
 
 /* ── RESET & BASE ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
-body { font-family: 'Nunito Sans', sans-serif; background: #F9F6F0; color: #1C1915; line-height: 1.6; max-width: 100%; overflow-x: hidden; }
+/* Прилипающая шапка: прокручивается окно, а не body. overflow-x: clip не делает body контейнером прокрутки
+   (hidden — запасной вариант для старых браузеров). Якоря и прокрутка к секциям встают ниже шапки. */
+html { scroll-behavior: smooth; max-width: 100%; scroll-padding-top: calc(var(--header-h) + 8px); }
+body { font-family: 'Nunito Sans', sans-serif; background: #F9F6F0; color: #1C1915; line-height: 1.6; max-width: 100%; overflow-x: hidden; overflow-x: clip; }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
 
@@ -525,6 +527,7 @@ img { display: block; max-width: 100%; }
 :root {
   --green:        #3D7A6B;
   --green-dark:   #336859;
+  --green-deep:   #2d6a4f;  /* цвет знака (логотип, favicon) */
   --green-light:  #E8F1EF;
   --green-tint:   #EFF4F3;
   --terra:        #B5522A;
@@ -543,6 +546,7 @@ img { display: block; max-width: 100%; }
   --shadow-md:    0 2px 12px rgba(28,25,21,0.08);
   --shadow-lg:    0 8px 32px rgba(28,25,21,0.12);
   --ease:         cubic-bezier(0.4,0,0.2,1);
+  --header-h:     69px;     /* высота прилипающей шапки (на ≤ 768 — в мобильном блоке) */
 }
 
 /* ── LAYOUT HELPERS ── */
@@ -561,6 +565,7 @@ section { padding: 80px 0; }
 ══════════════════════════════════════════ */
 .header { position: sticky; top: 0; z-index: 100; background: var(--bg); border-bottom: 1px solid var(--border); }
 
+/* Полоска стоит перед <header>: уезжает при прокрутке, на ≥ 1024 скрыта */
 .header-top {
   background: var(--green-tint); border-bottom: 1px solid #D6CEC4;
   padding: 22px 0;
@@ -579,14 +584,15 @@ section { padding: 80px 0; }
 }
 .logo {
   font-family: var(--serif); font-size: 28px; font-weight: 500;
-  color: var(--text); letter-spacing: -0.01em; flex-shrink: 0;
+  color: var(--text); letter-spacing: -0.01em; flex-shrink: 0; line-height: 1;
 }
-.logo span { color: var(--green); }
+.logo-link { display: inline-flex; align-items: center; gap: 8px; }
+.logo-word span { color: var(--green); }
 .logo a, .logo a:hover { color: inherit; }
-.logo-icon {
-  display: inline-block; height: 30px; width: auto;
-  margin-right: 2px; vertical-align: baseline;
-}
+/* Знак: 34 px (футер); в шапке 40 px, на ≥ 1024 — 46 px */
+.logo-mark { display: block; height: 34px; width: auto; flex-shrink: 0; }
+.logo .logo-mark { height: 40px; }
+.header-phone { display: none; }
 
 .nav-links {
   display: flex; gap: 32px; list-style: none;
@@ -618,6 +624,19 @@ a.btn-book { display: inline-block; line-height: normal; text-align: center; }
 a.btn-book, a.btn-book:hover { color: #fff; }
 /* Бургер нужен только на мобильном (стили — в блоке @media max-width: 768px) */
 @media (min-width: 769px) { .burger-btn { display: none; } }
+/* Десктоп: шапка в одну строку — знак, меню, телефон, «Записаться»; полоска скрыта */
+@media (min-width: 1024px) {
+  .header-top { display: none; }
+  .header-nav .container { gap: 24px; position: relative; }
+  .logo .logo-mark { height: 46px; }
+  /* меню — точно по центру строки, независимо от ширины логотипа и правой части */
+  .nav-links { position: absolute; left: 50%; transform: translateX(-50%); margin: 0; }
+  .header-phone {
+    display: inline-block; font-size: 14px; font-weight: 700; color: var(--text);
+    white-space: nowrap; transition: color 180ms var(--ease); margin-left: auto;
+  }
+  .header-phone:hover { color: var(--green-deep); }
+}
 
 
 
@@ -1031,10 +1050,10 @@ a.btn-book, a.btn-book:hover { color: #fff; }
 .footer-logo {
   font-family: var(--serif); font-size: 26px; font-weight: 500;
   color: #fff; margin-bottom: 10px;
-  line-height: 1; padding-top: 4px; /* верх ростка на уровне заголовков колонок */
+  line-height: 1; padding-top: 4px; /* верх знака на уровне заголовков колонок */
+  display: flex; align-items: center; gap: 8px;
 }
-.footer-logo span { color: var(--green); }
-.footer-logo .logo-icon { height: 28px; }
+.footer-logo .logo-word span { color: var(--green); }
 .footer-tagline { font-size: 13px; color: #8A7E6F; line-height: 1.6; max-width: 220px; }
 
 .footer-col-title {
@@ -1064,6 +1083,7 @@ a.btn-book, a.btn-book:hover { color: #fff; }
 :root {
   --max: 100%;
   --px: 16px;
+  --header-h: 85px;
 }
 
   /* HEADER */
@@ -1082,11 +1102,14 @@ a.btn-book, a.btn-book:hover { color: #fff; }
   .header-nav .nav-links {
     display: none;
   }
+  /* открытый бургер: отступ пунктов как у логотипа; длинное меню прокручивается внутри */
   .header-nav .nav-links.open {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 12px 0;
+  padding: 12px var(--px);
+  max-height: calc(100dvh - var(--header-h));
+  overflow-y: auto;
 }
   .cta-inner {
     grid-template-columns: 1fr;
@@ -1163,8 +1186,11 @@ a.btn-book, a.btn-book:hover { color: #fff; }
     width: 100%;
     text-align: center;
   }
+  /* цифры в hero главной — сетка 2×2, чтобы не выходили за край экрана */
   .hero-stats {
-    gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 16px;
   }
 
   /* SECTIONS */

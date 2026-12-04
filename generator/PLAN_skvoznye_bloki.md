@@ -161,6 +161,7 @@
 | 8 | ✅ **Выполнено.** **CSS**: удалить inline-правила, совпадающие с main.css; «отличающиеся» перенести в main.css; хабы в общий раздел; удалить мёртвый CSS (vakhaniya и др.); поднять `?v=` | main.css, шаблоны, ручные страницы | скриншоты до и после на 1280 и 375 на 6 типовых страницах; без визуальных отличий | 3–4 ч |
 | 9 | ✅ **Выполнено.** **JS**: убрать inline `toggleMenu` и `toggleFaq`, перенести `toggleSvcGroup` в main.js | шаблоны, страницы | меню, аккордеон прайса, FAQ | 0,5 ч |
 | 10 | ✅ **Выполнено.** **Уборка**: удалить `rehab.html`, `fix_crosssell_pricelist.py`, `generate.py`, `*.bak`, поле `page_service`; `.gitattributes`, `.gitignore`; обновить CLAUDE.md (команда `build.py`) | generator/, CLAUDE.md | `--check` 0 отличий до и после | 0,5 ч |
+| 11 | ✅ **Выполнено.** **Знак, favicon, шапка**: новый знак (позвоночник, росток, руки) и favicon; шапка на ≥ 1024 в одну строку с телефоном; меню «Услуги · Обо мне · Отзывы»; прилипающая шапка; знак на privacy/oferta | blocks/header, blocks/footer, main.css, legal.css, build.py, assets/image | скриншоты 1280, 1024, 900, 375; якоря; бургер | 3 ч |
 
 ### Этап 4 — выполнено
 - Разметка блока записи одна: `generator/templates/blocks/booking.html`. Страницы генератора подключают её через `includes/form.html`, 9 ручных страниц — через маркер `<!-- @block booking … -->` с параметрами `booking_title`, `wa_service`, `cta_sub`, `eyebrow`, `anketa_link="no"`.
@@ -224,6 +225,16 @@
 - `.gitignore`: добавлены `*.orig`, `*.tmp`, `*~`, `__pycache__/`, `*.pyc`, `.gigacode/`, `Thumbs.db`, `desktop.ini`, `.DS_Store`.
 - Не тронуты (решение владельца): `.kilo/` (старый worktree, после удаления — `git worktree prune`), `_archive/`, `assets/image/services/rehab/insult.jpg` (не используется), sitemap.xml (нет /anketa/, /privacy.html, /oferta.html), `.gigacode/`, `.claudeignore`.
 
+### Этап 11 — выполнено
+- **Знак** нарисован вручную (исходники от Gemini — в `brand/`, папка в .gitignore): `assets/image/logo-mark.svg` (позвоночник, росток, руки), `logo-mark-light.svg` (для тёмного футера). Вариант без рук `logo-mark-b.svg` не используется (не узнаётся в маленьком размере). Цвета: линии и позвонки `--green-deep` #2d6a4f, листья #3D7A6B. Токен `--green-deep` в main.css (`--color-accent-green-deep` в variables.css).
+- Знак с руками везде: в шапке 40 px (на ≥ 1024 — 46 px), на privacy/oferta 40 px (правила в конце `legal.css`), в футере светлый, 34 px.
+- **Favicon**: `favicon.svg` (тёмно-зелёный квадрат, кремовый позвоночник с листьями), `favicon-32.png`, `apple-touch-icon.png` (180, квадрат без скругления — iOS скругляет сам). Ссылки на них с `?v=`: `ASSET_VERSION` в build.py теперь ставится и им — после замены иконки тоже поднимать версию.
+- **Шапка** (`blocks/header.html`): полоска `.header-top` стоит перед `<header>`. На < 1024 полоска видна и уезжает при прокрутке; на ≥ 1024 скрыта, телефон — в строке шапки (`.header-phone`), меню точно по центру строки.
+- **Меню** на всех ширинах: «Услуги ▾ · Обо мне · Отзывы». «Главная» убрана (ведёт логотип), «Контакты» убраны (телефон и «Записаться» справа). «Обо мне» → `/specialists/vakhaniya/`, подсвечено при `active="specialists"`. Параметр `contacts_url` удалён; остались `active`, `top_text`, `reviews_url`, `book_url`. Футер и шапка privacy/oferta не менялись.
+- **Прилипающая шапка**: у `html` нет `overflow-x`, у `body` — `overflow-x: hidden; overflow-x: clip` (clip не делает body контейнером прокрутки). Высота шапки — `--header-h` (69 px, на ≤ 768 — 85 px); `html { scroll-padding-top: calc(var(--header-h) + 8px) }` — якоря и кнопки `data-scroll-to` встают ниже шапки, main.js не менялся.
+- Открытый бургер: пункты с отступом `var(--px)`, как у логотипа; длинное меню прокручивается внутри (`max-height`).
+- `logo-sprout*.svg` со страниц убраны, файлы на диске остались.
+
 Итого около 15–18 часов работы. Этапы 0–3 дают основной эффект за 5–6 часов.
 
 ## Итог аудита сквозных блоков
@@ -232,7 +243,7 @@
 - **Данные** — `generator/content/`: `_services.yaml` (услуги, цены, `table_note`), `_crosssell.yaml` (плитки разделов), `_reviews.yaml` (отзывы), `_faq_shared.yaml` (общие ответы FAQ). Страница генератора — `<раздел>_<имя>.yaml`, шаблон выбирается по `section` или полю `template`.
 - **CSS** — только `css/main.css` (+ `variables.css`, `legal.css` для privacy/oferta). Отличия типа страницы — класс на `<body>` и `:where(.класс)` в разделе «ОТЛИЧИЯ ТИПОВ СТРАНИЦ» в конце main.css.
 - **JS** — только `js/main.js`, обработчики через addEventListener.
-- **Сборка** — `python generator/build.py` (пересобрать), `--check` (сравнить, ничего не пишет), `--check --diff`, `build.py <имя_yaml>`. После правки CSS/JS поднять `ASSET_VERSION` в build.py.
+- **Сборка** — `python generator/build.py` (пересобрать), `--check` (сравнить, ничего не пишет), `--check --diff`, `build.py <имя_yaml>`. После правки CSS/JS или favicon поднять `ASSET_VERSION` в build.py.
 
 **Правила для новой страницы**
 - В yaml обязательно `booking_title` (полная фраза «Записаться на …») и `service: <id>` (услуга заведена в `_services.yaml`).

@@ -3,31 +3,34 @@
     и на ручных страницах между маркерами <!-- @block header active="massage" --> ... <!-- @endblock -->.
     Параметры:
       active        home | massage | rehab | training | specialists | пусто — какой пункт меню выделен
-                    (home: «Главная», логотип без ссылки; massage/rehab/training: «Услуги» и свой пункт
-                    в выпадающем меню — класс current; specialists: «Специалисты»).
+                    (home: логотип без ссылки; massage/rehab/training: «Услуги» и свой пункт
+                    в выпадающем меню — класс current; specialists: «Обо мне»).
                     Класс active ставит только шапка, main.js его не меняет.
                     Бургер и подменю «Услуги» (тап, клик, Enter, пробел, Esc) обрабатывает main.js.
-      top_text      свой текст верхней строки (по умолчанию общий, см. ниже)
+      top_text      свой текст верхней полоски (по умолчанию общий, см. ниже)
       reviews_url   ссылка «Отзывы», по умолчанию #reviews (если на странице нет отзывов — /#reviews)
-      contacts_url  ссылка «Контакты», по умолчанию #contacts
       book_url      куда ведёт «Записаться», если на странице нет блока записи (например /#booking) —
                     тогда это ссылка; без параметра кнопка прокручивает к #booking (data-scroll-to)
+    Устройство (стили — main.css, раздел 1. HEADER):
+      полоска .header-top стоит перед <header>: на ширине < 1024 видна и уезжает при прокрутке,
+      на ≥ 1024 скрыта, телефон — в строке шапки (.header-phone).
+      <header> прилипает к верху окна (position: sticky).
+      Знак logo-mark.svg (позвоночник, росток, руки) на всех ширинах; размер задаёт main.css.
 -#}
 {%- set active = active | default('') -%}
 {%- set sections = [('massage', 'Массаж'), ('rehab', 'Реабилитация'), ('training', 'Тренировки')] -%}
-{%- set logo = '<img class="logo-icon" src="/assets/image/logo-sprout.svg" alt="" width="26" height="30">mas<span>sash</span>' -%}
-<header class="header">
-  <div class="header-top">
-    <div class="container">
-      <div class="header-top-text">{{ top_text | default('Приём у м. Аэропорт · выезд по Москве и Подмосковью') }}</div>
-      <div class="header-top-phone"><a href="tel:+79266636641">+7 (926) 663-66-41</a></div>
-    </div>
+{%- set logo = '<img class="logo-mark" src="/assets/image/logo-mark.svg" alt="" width="30" height="40"><span class="logo-word">mas<span>sash</span></span>' -%}
+<div class="header-top">
+  <div class="container">
+    <div class="header-top-text">{{ top_text | default('Приём у м. Аэропорт · выезд по Москве и Подмосковью') }}</div>
+    <div class="header-top-phone"><a href="tel:+79266636641">+7 (926) 663-66-41</a></div>
   </div>
+</div>
+<header class="header">
   <nav class="header-nav">
     <div class="container">
-      <div class="logo">{% if active == 'home' %}{{ logo }}{% else %}<a href="/">{{ logo }}</a>{% endif %}</div>
+      <div class="logo">{% if active == 'home' %}<span class="logo-link">{{ logo }}</span>{% else %}<a class="logo-link" href="/">{{ logo }}</a>{% endif %}</div>
       <ul class="nav-links" id="site-nav">
-        <li><a href="/"{% if active == 'home' %} class="active"{% endif %}>Главная</a></li>
         <li class="nav-dropdown">
           <a href="{{ '#services' if active == 'home' else '#' }}" class="nav-dropdown-toggle{% if active in ('massage', 'rehab', 'training') %} active{% endif %}" role="button" aria-expanded="false" aria-controls="nav-services">Услуги <span class="nav-arrow" aria-hidden="true">▾</span></a>
           <ul class="nav-dropdown-menu" id="nav-services">
@@ -36,13 +39,13 @@
 {%- endfor %}
           </ul>
         </li>
-        <li><a href="/specialists/"{% if active == 'specialists' %} class="active"{% endif %}>Специалисты</a></li>
+        <li><a href="/specialists/vakhaniya/"{% if active == 'specialists' %} class="active"{% endif %}>Обо мне</a></li>
         <li><a href="{{ reviews_url | default('#reviews') }}">Отзывы</a></li>
-        <li><a href="{{ contacts_url | default('#contacts') }}">Контакты</a></li>
       </ul>
       <button class="burger-btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="site-nav">
         <span></span><span></span><span></span>
       </button>
+      <a class="header-phone" href="tel:+79266636641">+7 (926) 663-66-41</a>
 {%- if book_url %}
       <a class="btn-book" href="{{ book_url }}">Записаться</a>
 {%- else %}

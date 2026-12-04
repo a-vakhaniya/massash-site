@@ -3,7 +3,6 @@
     и на ручных страницах между маркерами <!-- @block footer --> ... <!-- @endblock -->.
     Параметры (задаются в маркере, например <!-- @block footer reviews_url="#reviews" -->):
       footer_id         id у <footer>, по умолчанию contacts; пустое значение — без id
-      about_url         ссылка «Обо мне», по умолчанию /#about
       reviews_url       ссылка «Отзывы», по умолчанию /#reviews
       specialist_link   "yes" — добавить ссылку «Вахания А.П.» в колонку «Специалисты»
       address           "home" — адрес «г. Москва · выезд на дом» без ссылки
@@ -13,7 +12,7 @@
   <div class="container">
     <div class="footer-grid">
       <div>
-        <div class="footer-logo"><img class="logo-icon" src="/assets/image/logo-sprout-light.svg" alt="" width="25" height="28">mas<span>sash</span></div>
+        <div class="footer-logo"><img class="logo-mark" src="/assets/image/logo-mark-light.svg" alt="" width="25" height="34"><span class="logo-word">mas<span>sash</span></span></div>
         <p class="footer-tagline">Профессиональный массаж, реабилитация и оздоровительные тренировки в Москве.</p>
       </div>
       <div>
@@ -36,7 +35,7 @@
       <div>
         <div class="footer-col-title">Информация</div>
         <div class="footer-links">
-          <a href="{{ about_url | default('/#about') }}">Обо мне</a>
+          <a href="/specialists/vakhaniya/">Обо мне</a>
           <a href="{{ reviews_url | default('/#reviews') }}">Отзывы</a>
           <a href="/oferta.html">Оферта</a>
           <a href="/privacy.html">Политика конфиденциальности</a>
