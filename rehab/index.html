@@ -18,58 +18,13 @@
 <link rel="canonical" href="https://massash.com/rehab/">
 <title>Реабилитация на дому в Москве — восстановление после травм и операций | massash</title>
 
-<link rel="stylesheet" href="/css/variables.css">
-<link rel="stylesheet" href="/css/main.css?v=2026120401">
+<link rel="stylesheet" href="/css/variables.css?v=2026120402">
+<link rel="stylesheet" href="/css/main.css?v=2026120402">
 <link rel="icon" href="/assets/image/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/image/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/image/apple-touch-icon.png">
 
 <style>
-/* Dropdown меню */
-.nav-dropdown { position: relative; }
-.nav-arrow { font-size: 14px; opacity: 0.7; margin-left: 6px; }
-.nav-dropdown-menu {
-  display: none;
-  position: absolute;
-  top: 100%;
-  padding-top: 8px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #fff;
-  border: 1px solid var(--border, #e5e0d8);
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.10);
-  min-width: 180px;
-  padding: 8px 0;
-  list-style: none;
-  z-index: 100;
-}
-.nav-dropdown-menu li a {
-  display: block;
-  padding: 10px 20px;
-  font-size: 14px;
-  color: var(--text, #1a1a1a);
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background 0.15s;
-}
-.nav-dropdown-menu li a:hover {
-  background: var(--bg-alt, #f5f2ed);
-  color: var(--accent, #2d6a4f);
-}
-.nav-dropdown:hover .nav-dropdown-menu { display: block; }
-
-/* Теги-ссылки */
-.tile-tags a.tag-outline {
-  text-decoration: none;
-  cursor: pointer;
-  transition: background 0.15s, color 0.15s;
-}
-.tile-tags a.tag-outline:hover {
-  background: var(--accent, #2d6a4f);
-  color: #fff;
-  border-color: var(--accent, #2d6a4f);
-}
 .tile-tags a.tag-outline.terra:hover {
   background: #c0623a;
   color: #fff;
@@ -79,100 +34,6 @@
   background: #666;
   color: #fff;
   border-color: #666;
-}
-a.btn-tile {
-  display: inline-block;
-  text-decoration: none;
-  text-align: center;
-}
-
-/* Hero */
-.massage-hero {
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
-  padding: 80px 0 64px;
-}
-.massage-hero-inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 64px;
-  align-items: center;
-}
-.massage-hero-eyebrow {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--green);
-  margin-bottom: 16px;
-  font-family: var(--sans);
-}
-.massage-hero-h1 {
-  font-family: var(--serif);
-  font-size: 52px;
-  font-weight: 400;
-  line-height: 1.1;
-  color: var(--text);
-  margin-bottom: 20px;
-}
-.massage-hero-h1 em {
-  font-style: italic;
-  color: var(--terra);
-}
-.massage-hero-desc {
-  font-size: 16px;
-  color: var(--muted);
-  line-height: 1.7;
-  margin-bottom: 12px;
-  max-width: 480px;
-}
-.massage-hero-seo {
-  font-size: 14px;
-  color: var(--muted);
-  line-height: 1.65;
-  margin-bottom: 32px;
-  max-width: 480px;
-  border-left: 3px solid var(--border-input);
-  padding-left: 16px;
-}
-.massage-hero-actions {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.massage-hero-img {
-  border-radius: 16px;
-  overflow: hidden;
-  aspect-ratio: 4/3;
-  box-shadow: var(--shadow-lg);
-}
-.massage-hero-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-/* Статистика под hero */
-.massage-stats {
-  display: flex;
-  gap: 32px;
-  margin-top: 36px;
-  padding-top: 28px;
-  border-top: 1px solid var(--border);
-}
-.massage-stat-num {
-  font-family: var(--serif);
-  font-size: 32px;
-  font-weight: 400;
-  color: var(--text);
-  line-height: 1;
-}
-.massage-stat-lbl {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 4px;
-  font-family: var(--sans);
 }
 
 /* Квалификация */
@@ -219,144 +80,11 @@ a.btn-tile {
   flex-shrink: 0;
 }
 
-/* Секция услуг */
-.massage-services {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-}
-.massage-services-head {
-  text-align: center;
-  margin-bottom: 48px;
-}
-.massage-services-h2 {
-  font-family: var(--serif);
-  font-size: 44px;
-  font-weight: 400;
-  color: var(--text);
-  line-height: 1.1;
-  margin-bottom: 12px;
-}
-.massage-services-sub {
-  font-size: 16px;
-  color: var(--muted);
-  max-width: 560px;
-  margin: 0 auto;
-}
-
-/* Карточки */
-.massage-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-.massage-card {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow 240ms var(--ease), transform 240ms var(--ease);
-  display: flex;
-  flex-direction: column;
-}
-.massage-card:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
-}
-.massage-card-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: var(--green-tint);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  margin-bottom: 14px;
-  flex-shrink: 0;
-}
-.massage-card-icon.terra { background: var(--terra-light); }
-.massage-card-icon.neutral { background: #F0EDE7; }
-.massage-card-body {
-  padding: 24px 24px 20px;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-.massage-card-eyebrow {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--green);
-  margin-bottom: 8px;
-  font-family: var(--sans);
-}
-.massage-card-eyebrow.terra { color: var(--terra); }
-.massage-card-eyebrow.muted { color: var(--muted); }
-.massage-card-title {
-  font-family: var(--serif);
-  font-size: 22px;
-  font-weight: 400;
-  color: var(--text);
-  margin-bottom: 10px;
-  line-height: 1.2;
-}
-.massage-card-desc {
-  font-size: 14px;
-  color: var(--muted);
-  line-height: 1.65;
-  flex: 1;
-  margin-bottom: 16px;
-}
-.massage-card-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-bottom: 0;
-}
-.massage-card-footer {
-  padding: 16px 24px 20px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.massage-card-price {
-  font-family: var(--serif);
-  font-size: 20px;
-  font-weight: 400;
-  color: var(--text);
-  white-space: nowrap;
-}
-.massage-card-price-sub {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 1px;
-  font-family: var(--sans);
-}
-.btn-card {
-  background: var(--green);
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  padding: 9px 18px;
-  font-family: var(--sans);
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background 180ms var(--ease);
-  display: inline-block;
-}
-.btn-card:hover { background: var(--green-dark); color: #fff; }
-
 /* Первый сеанс */
 .rehab-first {
   background: var(--bg);
   border-bottom: 1px solid var(--border);
+  padding: var(--section-py, 80px) 0;
 }
 .rehab-first-inner {
   display: grid;
@@ -392,133 +120,15 @@ a.btn-tile {
   object-fit: cover;
 }
 
-/* Cross-sell */
-.massage-crosssell {
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
-}
-.massage-crosssell-head {
-  text-align: center;
-  margin-bottom: 40px;
-}
-.massage-crosssell-h2 {
-  font-family: var(--serif);
-  font-size: 40px;
-  font-weight: 400;
-  color: var(--text);
-  line-height: 1.1;
-  margin-bottom: 10px;
-}
-.massage-crosssell-sub {
-  font-size: 15px;
-  color: var(--muted);
-}
-.crosssell-tiles {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-}
-.crosssell-tile {
-  display: grid;
-  grid-template-columns: 200px 1fr auto;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
-  transition: background 180ms var(--ease);
-}
-.crosssell-tile:last-child { border-bottom: none; }
-.crosssell-tile:hover { background: #fff; }
-.crosssell-tile-img {
-  overflow: hidden;
-  min-height: 140px;
-}
-.crosssell-tile-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.crosssell-tile-body {
-  padding: 24px 28px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.crosssell-tile-eyebrow {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--terra);
-  margin-bottom: 6px;
-  font-family: var(--sans);
-}
-.crosssell-tile-eyebrow.muted { color: var(--muted); }
-.crosssell-tile-title {
-  font-family: var(--serif);
-  font-size: 22px;
-  font-weight: 400;
-  color: var(--text);
-  margin-bottom: 8px;
-  line-height: 1.2;
-}
-.crosssell-tile-desc {
-  font-size: 14px;
-  color: var(--muted);
-  line-height: 1.6;
-  margin-bottom: 12px;
-}
-.crosssell-tile-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-.crosssell-tile-action {
-  padding: 24px 28px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border-left: 1px solid var(--border);
-  min-width: 160px;
-}
-.crosssell-tile-price {
-  font-family: var(--serif);
-  font-size: 22px;
-  font-weight: 400;
-  color: var(--text);
-  text-align: center;
-  white-space: nowrap;
-}
-.crosssell-tile-price-sub {
-  font-size: 11px;
-  color: var(--muted);
-  text-align: center;
-  font-family: var(--sans);
-}
-
 /* Mobile */
 @media (max-width: 768px) {
-  .massage-hero-inner { grid-template-columns: 1fr; gap: 32px; }
-  .massage-hero-h1 { font-size: 38px; }
-  .massage-hero-img { display: none; }
+
   .massage-stats { gap: 20px; flex-wrap: wrap; }
-  .massage-grid { grid-template-columns: 1fr; }
+
   .rehab-first-inner { grid-template-columns: 1fr; gap: 32px; }
   .rehab-first-img { display: none; }
   .rehab-first-h2 { font-size: 32px; }
-  .crosssell-tile { grid-template-columns: 1fr; }
-  .crosssell-tile-img { min-height: 180px; }
-  .crosssell-tile-action { border-left: none; border-top: 1px solid var(--border); flex-direction: row; justify-content: space-between; }
-  .massage-crosssell-h2 { font-size: 32px; }
-  .massage-services-h2 { font-size: 32px; }
-  .massage-hero-actions { flex-direction: column; }
-  .massage-hero-actions .btn-primary,
-  .massage-hero-actions .btn-outline { width: 100%; text-align: center; }
+
   .rehab-quals-inner { gap: 8px; }
 }
 </style>
@@ -535,7 +145,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/109000859" style="position:absolute; left:-9999px;" alt=""></div></noscript>
 </head>
-<body>
+<body class="page-hub">
 
 <!-- ═══════════ HEADER ═══════════ -->
 <!-- @block header active="rehab" -->
@@ -637,7 +247,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
 </section>
 
 <!-- ═══════════ НАПРАВЛЕНИЯ РЕАБИЛИТАЦИИ ═══════════ -->
-<section class="massage-services" id="services" style="padding: var(--section-py, 80px) 0;">
+<section class="massage-services" id="services">
   <div class="container">
     <div class="massage-services-head">
       <div class="eyebrow">Направления</div>
@@ -889,7 +499,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
 </section>
 
 <!-- ═══════════ КАК ПРОХОДИТ ПЕРВЫЙ СЕАНС ═══════════ -->
-<section class="rehab-first" style="padding: var(--section-py, 80px) 0;">
+<section class="rehab-first">
   <div class="container">
     <div class="rehab-first-inner">
       <div>
@@ -909,7 +519,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
 
 <!-- ═══════════ CROSS-SELL ═══════════ -->
 <!-- @block crosssell section="rehab" -->
-<section class="massage-crosssell" style="padding: var(--section-py, 80px) 0;">
+<section class="massage-crosssell">
   <div class="container">
     <div class="massage-crosssell-head">
       <div class="eyebrow">Другие направления</div>
@@ -1037,7 +647,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
             <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
             <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
             <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg viewBox="0 0 24 24" style="opacity:0.25"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" class="review-star--empty"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           </div>
           <p class="review-text">Мой папа пережил операцию по расслоению аорты, лежал в реанимации почти 20 дней, что сильно сказалось на его возможности двигаться. Когда я искала реабилитолога, у папы еще была не вылеченная пневмония, и другие специалисты соглашались на занятия, не обращая внимания на это состояние. Однако Александр показал свой профессионализм, отметив, что начинать реабилитацию при остром течении пневмонии нельзя. Папу повторно госпитализировали в тот же вечер, но мы поняли, что начнем заниматься после выписки именно с Александром. Для нас это был зеленый флаг :) Хотя прошло меньше месяца с начала занятий, уже есть заметные результаты: папа встает практически без помощи и может проходить с ходунками большее расстояние по квартире без перерыва. Благодаря этим маленьким победам у папы стало улучшаться настроение, начал снова шутить, смеяться, что очень ценно. Мы очень надеемся, что занятия продолжат приносить такие же положительные результаты, и папа полностью восстановится. Огромная благодарность Александру за его внимательность и индивидуальный подход!</p>
           <div class="review-meta">
@@ -1291,7 +901,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
           <div class="cta-detail">
             <div class="cta-detail-icon">✉️</div>
             <div>
-              <div class="cta-detail-text"><a href="mailto:promassash@gmail.com" style="color:inherit;">promassash@gmail.com</a></div>
+              <div class="cta-detail-text"><a href="mailto:promassash@gmail.com">promassash@gmail.com</a></div>
               <div class="cta-detail-sub">Email</div>
             </div>
           </div>
@@ -1394,7 +1004,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
 </footer>
 <!-- @endblock -->
 
-<script src="/js/main.js?v=2026120401"></script>
+<script src="/js/main.js?v=2026120402"></script>
 <script>
 function toggleMenu() {
   document.querySelector('.nav-links').classList.toggle('open');

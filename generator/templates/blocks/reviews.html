@@ -28,7 +28,7 @@
         <div class="review-card">
           <div class="review-stars">
 {%- for i in range(5) %}
-            <svg viewBox="0 0 24 24"{% if i >= (r.rating or 5) %} style="opacity:0.25"{% endif %}>{{ star }}</svg>
+            <svg viewBox="0 0 24 24"{% if i >= (r.rating or 5) %} class="review-star--empty"{% endif %}>{{ star }}</svg>
 {%- endfor %}
           </div>
           <p class="review-text">{{ r.text }}</p>

@@ -696,21 +696,6 @@ section { padding: 80px 0; }
   display: flex; align-items: flex-end; justify-content: center;
   overflow: hidden;
 }
-/* Placeholder silhouette */
-<div class="hero-photo-inner">
-  <img src="assets/image/hero.jpg" 
-       alt="Александр — массажист-реабилитолог" 
-       style="width:100%;height:100%;object-fit:cover;object-position:center top;">
-</div>
-.hero-badge {
-  position: absolute; bottom: 28px; left: -1px;
-  background: #fff; border-radius: 0 10px 10px 0;
-  box-shadow: var(--shadow-lg); padding: 12px 18px;
-  display: flex; align-items: center; gap: 10px;
-}
-.badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
-.badge-text { font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.3; }
-.badge-sub  { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.3; display: block; }
 
 /* ══════════════════════════════════════════
    3. REHAB LEVELS — Layout A (3 cols)
@@ -744,7 +729,6 @@ section { padding: 80px 0; }
   font-family: var(--serif); font-size: 22px; font-weight: 500;
   color: var(--text); margin-bottom: 10px; line-height: 1.2;
 }
-.rehab-desc { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
 .rehab-tools {
   display: flex; flex-wrap: wrap; gap: 6px;
 }
@@ -840,7 +824,7 @@ section { padding: 80px 0; }
 .tag-outline {
   font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
   text-transform: uppercase; padding: 3px 9px; border-radius: 4px;
-  border: 1.5px solid; color: var(--green); border-color: currentColor;
+  border: 1.5px solid; color: var(--green);
   background: transparent;
 }
 .tag-outline.terra { color: var(--terra); }
@@ -901,6 +885,7 @@ section { padding: 80px 0; }
 }
 .review-stars { display: flex; gap: 3px; }
 .review-stars svg { width: 16px; height: 16px; fill: #E6A817; stroke: none; }
+.review-stars svg.review-star--empty { opacity: 0.25; }
 .review-meta { display: flex; align-items: center; gap: 12px; }
 .review-avatar {
   width: 40px; height: 40px; border-radius: 50%;
@@ -965,7 +950,6 @@ section { padding: 80px 0; }
 }
 .faq-icon svg { width: 12px; height: 12px; stroke: var(--green); stroke-width: 2.5; transition: transform 220ms var(--ease); }
 .faq-item.open .faq-icon { background: var(--green); }
-.faq-item.open .faq-icon svg { stroke: #fff; transform: rotate(45deg); }
 .faq-a-wrap { max-height: 0; overflow: hidden; transition: max-height 300ms var(--ease); }
 .faq-a { padding: 0 28px 22px; font-size: 14px; color: var(--muted); line-height: 1.7; }
 
@@ -992,6 +976,7 @@ section { padding: 80px 0; }
   font-size: 16px; flex-shrink: 0;
 }
 .cta-detail-text { font-size: 14px; color: rgba(255,255,255,0.75); font-weight: 600; }
+.cta-detail-text a, .cta-detail-text a:hover { color: inherit; } /* :hover — иначе a:hover из variables.css перекрасит */
 .cta-detail-sub  { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 1px; }
 
 .cta-form {
@@ -1087,11 +1072,9 @@ section { padding: 80px 0; }
     flex-direction: column;
     gap: 4px;
   }
-  .header-inner {
-    padding: 12px 0;
-  }
   .header-nav {
-  padding: 8px 0;
+    padding: 8px 0;
+    display: block !important;
   }
   .header-nav .nav-links {
     display: none;
@@ -1102,10 +1085,6 @@ section { padding: 80px 0; }
   gap: 8px;
   padding: 12px 0;
 }
-  .btn-primary.header-cta {
-    display: none;
-  }
-
   .cta-inner {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -1126,10 +1105,6 @@ section { padding: 80px 0; }
   align-items: center;
   position: relative;
 }
-.header-nav {
-  display: block !important;
-}
-
 
 .burger-btn span {
   display: block;
@@ -1176,9 +1151,6 @@ section { padding: 80px 0; }
     border-left: none;
     border-top: 1px solid var(--border);
   }
-  .hero-title {
-    font-size: 42px;
-  }
   .hero-actions {
     flex-direction: column;
     gap: 12px;
@@ -1200,16 +1172,10 @@ section { padding: 80px 0; }
   max-width: 100vw;
   overflow: hidden;
 }
-body {
-  overflow-x: hidden;
-}
 
   /* CARDS — 1 колонка */
   .rehab-grid,
-  .services-grid,
-  .method-steps,
-  .pricing-grid,
-  .footer-grid {
+  .method-steps {
     grid-template-columns: 1fr !important;
     gap: 16px;
   }
@@ -1238,15 +1204,6 @@ body {
   flex-direction: column !important;
   grid-template-columns: unset !important;
 }
-.service-tile-image {
-  width: 100% !important;
-  height: 200px !important;
-}
-
-/* PRICING */
-.pricing-grid {
-  grid-template-columns: 1fr !important;
-}
 
   /* FAQ */
   .faq-list {
@@ -1262,7 +1219,7 @@ body {
   }
 
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
     gap: 32px;
   }
 }
@@ -1273,7 +1230,7 @@ body {
 .nav-dropdown { position: relative; }
 .nav-arrow { font-size: 14px; opacity: 0.7; margin-left: 6px; }
 .nav-dropdown-menu {
-  display: none; position: absolute; top: 100%; padding-top: 8px;
+  display: none; position: absolute; top: 100%;
   left: 50%; transform: translateX(-50%); background: #fff;
   border: 1px solid var(--border, #e5e0d8); border-radius: 8px;
   box-shadow: 0 8px 24px rgba(0,0,0,0.10); min-width: 180px;
@@ -1362,7 +1319,7 @@ body {
 .price-table-row:last-child { border-bottom: none; }
 .price-table-row:hover { background: var(--surface); }
 .price-table-time { font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--text); }
-.price-table-amount { font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--green); text-align: right; }
+.price-table-amount { font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--green); text-align: right; white-space: nowrap; }
 .price-table-from { font-size: 12px; color: var(--muted); font-family: var(--sans); margin-top: 1px; }
 /* Таблица цен в две колонки: у специалиста / выезд (данные: generator/content/_services.yaml) */
 .price-table--2col .price-table-head,
@@ -1370,13 +1327,17 @@ body {
 .price-table-head { display: grid; align-items: end; padding: 14px 24px; border-bottom: 1px solid var(--border); background: var(--surface); }
 .price-table-col { font-family: var(--sans); font-size: 12px; font-weight: 700; color: var(--text); text-align: right; line-height: 1.3; }
 .price-table-col span { display: block; font-weight: 400; color: var(--muted); }
-.price-table-amount { white-space: nowrap; }
 .price-table-none { color: var(--muted); }
 .price-table-note { font-family: var(--sans); font-size: 13px; color: var(--muted); line-height: 1.6; margin-top: 14px; }
-.price-note { font-size: 14px; color: var(--muted); margin: 20px 0; display: flex; align-items: center; gap: 8px; }
 
 /* ── SPECIALIST CARD ── */
 .service-specialist-section { background: var(--surface); border-bottom: 1px solid var(--border); padding: var(--section-py, 80px) 0; }
+/* Заголовки секции и обёртки (раньше были inline в includes/specialist.html) */
+.specialist-h2, .specialist-services-h3 { font-family: var(--serif); font-size: 44px; font-weight: 400; color: var(--text); line-height: 1.1; }
+.specialist-h2 { margin-bottom: 32px; }
+.specialist-services-h3 { margin-bottom: 40px; }
+.specialist-services { margin-top: 48px; }
+.specialist-card-action { flex-shrink: 0; align-self: center; }
 .specialist-card { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 36px; box-shadow: var(--shadow-md); display: flex; align-items: center; gap: 28px; }
 .specialist-card-avatar { width: 80px; height: 80px; border-radius: 50%; background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 24px; font-weight: 400; flex-shrink: 0; overflow: hidden; }
 .specialist-card-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
@@ -1384,12 +1345,10 @@ body {
 .specialist-card-name { font-family: var(--serif); font-size: 26px; font-weight: 400; color: var(--text); margin-bottom: 6px; line-height: 1.2; }
 .specialist-card-role { font-size: 15px; color: var(--muted); margin-bottom: 8px; font-family: var(--sans); }
 .specialist-card-facts { font-size: 14px; color: var(--green); font-weight: 600; font-family: var(--sans); margin-bottom: 10px; }
-.specialist-card-location { font-size: 13px; color: var(--muted); margin-bottom: 20px; display: flex; align-items: center; gap: 6px; }
 .sp-card-btn { display: inline-block; font-size: 14px; font-weight: 700; color: var(--green); text-decoration: none; border: 1.5px solid var(--green); border-radius: 8px; padding: 9px 18px; font-family: var(--sans); transition: background 180ms, color 180ms; }
 .sp-card-btn:hover { background: var(--green); color: #fff; }
 
 /* ── SERVICES ACCORDION ── */
-.service-services-section { background: var(--bg); border-bottom: 1px solid var(--border); padding: var(--section-py, 80px) 0; }
 .sp-svc-group { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--bg); box-shadow: var(--shadow-sm); margin-bottom: 12px; }
 .sp-svc-group-header { width: 100%; text-align: left; background: none; border: none; padding: 20px 28px; display: flex; align-items: center; gap: 16px; cursor: pointer; transition: background 180ms var(--ease); }
 .sp-svc-group-header:hover { background: rgba(61,122,107,0.04); }
@@ -1433,7 +1392,7 @@ body {
 .sp-svc-link:hover { text-decoration: underline; }
 
 /* ── CROSS-SELL ── */
-.massage-crosssell { background: var(--bg); border-bottom: 1px solid var(--border); }
+.massage-crosssell { background: var(--bg); border-bottom: 1px solid var(--border); padding: var(--section-py, 80px) 0; }
 .massage-crosssell-head { text-align: center; margin-bottom: 40px; }
 .massage-crosssell-h2 { font-family: var(--serif); font-size: 40px; font-weight: 400; color: var(--text); line-height: 1.1; margin-bottom: 10px; }
 .massage-crosssell-sub { font-size: 15px; color: var(--muted); }
@@ -1531,4 +1490,116 @@ a.btn-tile { display: inline-block; text-decoration: none; text-align: center; }
 @media (max-width: 768px) {
   .cookie-banner { left: 8px; right: 8px; bottom: 8px; gap: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.4; }
   .cookie-banner-btn { padding: 8px 16px; font-size: 13px; }
+}
+
+/* === ХАБЫ РАЗДЕЛОВ (massage/, rehab/, training/) === */
+.massage-hero { background: var(--bg); border-bottom: 1px solid var(--border); padding: 80px 0 64px; }
+.massage-hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.massage-hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); margin-bottom: 16px; font-family: var(--sans); }
+.massage-hero-h1 { font-family: var(--serif); font-size: 52px; font-weight: 400; line-height: 1.1; color: var(--text); margin-bottom: 20px; }
+.massage-hero-h1 em { font-style: italic; color: var(--terra); }
+.massage-hero-desc { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 12px; max-width: 480px; }
+.massage-hero-seo { font-size: 14px; color: var(--muted); line-height: 1.65; margin-bottom: 32px; max-width: 480px; border-left: 3px solid var(--border-input); padding-left: 16px; }
+.massage-hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.massage-hero-img { border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; box-shadow: var(--shadow-lg); }
+.massage-hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.massage-stats { display: flex; gap: 32px; margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--border); }
+.massage-stat-num { font-family: var(--serif); font-size: 32px; font-weight: 400; color: var(--text); line-height: 1; }
+.massage-stat-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; font-family: var(--sans); }
+.massage-services { background: var(--surface); border-bottom: 1px solid var(--border); padding: var(--section-py, 80px) 0; }
+.massage-services-head { text-align: center; margin-bottom: 48px; }
+.massage-services-h2 { font-family: var(--serif); font-size: 44px; font-weight: 400; color: var(--text); line-height: 1.1; margin-bottom: 12px; }
+.massage-services-sub { font-size: 16px; color: var(--muted); max-width: 560px; margin: 0 auto; }
+.massage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.massage-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); transition: box-shadow 240ms var(--ease), transform 240ms var(--ease); display: flex; flex-direction: column; }
+.massage-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.massage-card-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--green-tint); display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 14px; flex-shrink: 0; }
+.massage-card-icon.terra { background: var(--terra-light); }
+.massage-card-icon.neutral { background: #F0EDE7; }
+.massage-card-body { padding: 24px 24px 20px; flex: 1; display: flex; flex-direction: column; }
+.massage-card-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); margin-bottom: 8px; font-family: var(--sans); }
+.massage-card-eyebrow.terra { color: var(--terra); }
+.massage-card-eyebrow.muted { color: var(--muted); }
+.massage-card-title { font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--text); margin-bottom: 10px; line-height: 1.2; }
+.massage-card-desc { font-size: 14px; color: var(--muted); line-height: 1.65; flex: 1; margin-bottom: 16px; }
+.massage-card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 0; }
+.massage-card-footer { padding: 16px 24px 20px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.massage-card-price { font-family: var(--serif); font-size: 20px; font-weight: 400; color: var(--text); white-space: nowrap; }
+.massage-card-price-sub { font-size: 11px; color: var(--muted); margin-top: 1px; font-family: var(--sans); }
+.btn-card { background: var(--green); color: #fff; border: none; border-radius: 8px; padding: 9px 18px; font-family: var(--sans); font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap; transition: background 180ms var(--ease); display: inline-block; }
+.btn-card:hover { background: var(--green-dark); color: #fff; }
+.massage-process { background: var(--bg); border-bottom: 1px solid var(--border); padding: var(--section-py, 80px) 0; }
+.massage-process-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.massage-process-head { margin-bottom: 32px; }
+.massage-process-h2 { font-family: var(--serif); font-size: 44px; font-weight: 400; color: var(--text); line-height: 1.1; margin-bottom: 12px; }
+.massage-process-sub { font-size: 16px; color: var(--muted); line-height: 1.7; }
+.massage-process-img { border-radius: 12px; overflow: hidden; aspect-ratio: 4/5; box-shadow: var(--shadow-lg); margin-top: 8px; }
+.massage-process-img img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 768px) {
+  .massage-hero-inner { grid-template-columns: 1fr; gap: 32px; }
+  .massage-hero-h1 { font-size: 38px; }
+  .massage-hero-img { display: none; }
+  .massage-stats { gap: 20px; }
+  .massage-grid { grid-template-columns: 1fr; }
+  .massage-process-inner { grid-template-columns: 1fr; gap: 32px; }
+  .massage-process-img { display: none; }
+  .massage-services-h2 { font-size: 32px; }
+  .massage-process-h2 { font-size: 32px; }
+  .massage-hero-actions { flex-direction: column; }
+  .massage-hero-actions .btn-primary, .massage-hero-actions .btn-outline { width: 100%; text-align: center; }
+}
+
+/* === СТРАНИЦЫ РЕАБИЛИТАЦИИ (шаблоны rehab_service.html и rehab_programma.html) === */
+.service-hero-intro { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 28px; max-width: 480px; }
+.service-hero-intro p { margin: 0 0 12px; }
+.service-hero-intro p:last-child { margin-bottom: 0; }
+.rehab-audience { background: var(--bg); border-bottom: 1px solid var(--border); padding: var(--section-py, 80px) 0; }
+.rehab-audience-head { text-align: center; margin-bottom: 48px; }
+.rehab-audience-h2 { font-family: var(--serif); font-size: 44px; font-weight: 400; color: var(--text); line-height: 1.1; margin-bottom: 12px; }
+.rehab-audience-sub { font-size: 16px; color: var(--muted); max-width: 560px; margin: 0 auto; }
+.rehab-audience-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.rehab-audience-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px 20px; box-shadow: var(--shadow-sm); }
+.rehab-audience-icon { font-size: 26px; margin-bottom: 10px; }
+.rehab-audience-title { font-family: var(--sans); font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.rehab-audience-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.rehab-method { background: var(--bg); border-bottom: 1px solid var(--border); padding: var(--section-py, 80px) 0; }
+.rehab-method-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.rehab-method-h2 { font-family: var(--serif); font-size: 44px; font-weight: 400; color: var(--text); line-height: 1.1; margin-bottom: 32px; }
+.rehab-method-steps { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.rehab-method-step { display: flex; align-items: flex-start; gap: 20px; padding: 22px 24px; border-bottom: 1px solid var(--border); background: var(--bg); }
+.rehab-method-step:last-child { border-bottom: none; }
+.rehab-method-num { font-family: var(--serif); font-size: 28px; font-weight: 300; color: var(--terra); line-height: 1; min-width: 28px; opacity: 0.7; }
+.rehab-method-step-title { font-family: var(--sans); font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.rehab-method-step-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+.rehab-method-img { border-radius: 12px; overflow: hidden; aspect-ratio: 4/5; box-shadow: var(--shadow-lg); }
+.rehab-method-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+@media (max-width: 768px) {
+  .rehab-audience-grid { grid-template-columns: 1fr; }
+  .rehab-audience-h2 { font-size: 32px; }
+  .rehab-method-inner { grid-template-columns: 1fr; gap: 32px; }
+  .rehab-method-h2 { font-size: 32px; }
+  .rehab-method-img { display: none; }
+}
+
+/* === ОТЛИЧИЯ ТИПОВ СТРАНИЦ ===
+   Класс на <body> задаёт тип страницы. :where() не добавляет специфичности,
+   поэтому правило действует как прежний <style> на самой странице.
+   page-home — главная, page-hub — хабы разделов,
+   page-rehab-service / page-rehab-programma — страницы реабилитации из генератора,
+   page-training-service — страницы тренировок из генератора, page-training-funk — training/funkcionalnyy */
+:where(.page-home, .page-hub) .tile-tags a.tag-outline.terra:hover { background: #c0623a; color: #fff; border-color: #c0623a; }
+:where(.page-home, .page-hub) .tile-tags a.tag-outline.muted:hover { background: #666; color: #fff; border-color: #666; }
+:where(.page-rehab-service, .page-rehab-programma) .service-hero-eyebrow { color: var(--terra); }
+:where(.page-rehab-service) .service-specialist-section { background: var(--bg); }
+:where(.page-rehab-service) .specialist-card { background: var(--surface); }
+:where(.page-training-service, .page-training-funk) .service-hero-img img { object-position: center top; }
+:where(.page-training-service, .page-training-funk) .service-process-img img { object-position: center 60%; }
+:where(.page-training-service, .page-training-funk) .zone-row { align-items: flex-start; }
+:where(.page-training-service, .page-training-funk) .zone-icon { margin-top: 2px; }
+:where(.page-training-service) .service-hero-seo p { margin: 0 0 10px; }
+:where(.page-training-service) .service-hero-seo p:last-child { margin-bottom: 0; }
+@media (max-width: 768px) {
+  :where(.page-training-service) .service-zones-inner { grid-template-columns: 1fr !important; gap: 24px !important; }
+  :where(.page-training-service) .service-zones-h2 { min-height: unset; }
+  :where(.page-training-service) .service-zones-sub { min-height: unset; }
 }

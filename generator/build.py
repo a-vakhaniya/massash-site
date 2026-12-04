@@ -39,10 +39,10 @@ TEMPLATE_DIR = os.path.join(SCRIPT_DIR, 'templates')
 SKIP_DIRS = {'generator', '_archive', '.git', '.claude', '.kilo', '.gigacode', 'assets', 'node_modules'}
 
 # Версия общих файлов стилей и скриптов (?v=...). Меняйте её после правки
-# css/main.css, css/legal.css или js/main.js — браузеры посетителей загрузят новые файлы.
+# css/variables.css, css/main.css, css/legal.css или js/main.js — браузеры посетителей загрузят новые файлы.
 # build.py проставляет её на всех страницах сайта, включая ручные.
-ASSET_VERSION = '2026120401'
-ASSET_RE = re.compile(r'(/(?:css/main\.css|css/legal\.css|js/main\.js)\?v=)\d+')
+ASSET_VERSION = '2026120402'
+ASSET_RE = re.compile(r'(/(?:css/variables\.css|css/main\.css|css/legal\.css|js/main\.js)\?v=)\d+')
 
 BLOCK_RE = re.compile(
     r'(<!-- @block (\w+)((?:\s+\w+="[^"]*")*)\s*-->)(.*?)(<!-- @endblock -->)',
