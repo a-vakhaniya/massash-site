@@ -1,5 +1,14 @@
 *.bak
 *.bak[0-9]
+*.orig
+*.tmp
+*~
+__pycache__/
+*.pyc
 .claude/settings.local.json
+.gigacode/
 _archive/
 .kilo/
+Thumbs.db
+desktop.ini
+.DS_Store

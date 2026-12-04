@@ -3,7 +3,6 @@ output_path: training/55plus/index.html
 service: training_55plus  # id услуги в _services.yaml (цены, hero, прайс)
 booking_title: "Записаться на тренировки для старшего возраста"  # заголовок блока записи (H2), полная фраза
 
-page_service: "Тренировки для старшего возраста"
 
 meta:
   title: "Тренировки для людей 55+ в Москве — на дому | massash"

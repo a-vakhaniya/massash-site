@@ -41,7 +41,10 @@ massage/klassicheskiy/index.html — эталон дизайна и структ
 ## Генератор страниц
 
 ### Запуск
-python generator/generate.py [название_файла]
+python generator/build.py                  пересобрать сайт (пишет только изменившиеся файлы)
+python generator/build.py [имя_yaml]       только указанная страница (имя yaml без .yaml)
+python generator/build.py --check          проверка: собрать в памяти и сравнить с сайтом, ничего не пишет
+python generator/build.py --check --diff   то же + отличия построчно
 
 ### Пути — только абсолютные
 /css/variables.css, /css/main.css, /js/main.js, /assets/image/favicon.svg

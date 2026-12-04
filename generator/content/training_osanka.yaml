@@ -2,7 +2,6 @@ section: "training"
 output_path: training/osanka/index.html
 service: training_osanka  # id услуги в _services.yaml (цены, hero, прайс)
 
-page_service: "Коррекция осанки"
 booking_title: "Записаться на коррекцию осанки"  # заголовок блока записи (H2), полная фраза
 
 meta:

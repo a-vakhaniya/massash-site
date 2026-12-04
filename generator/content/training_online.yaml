@@ -4,7 +4,6 @@ service: training_online  # id услуги в _services.yaml (цены, hero, �
 booking_title: "Записаться на онлайн-тренировки"  # заголовок блока записи (H2), полная фраза
 wa_service: "онлайн-тренировки"  # короткое название услуги для текста WhatsApp
 
-page_service: "Онлайн-тренировки"
 
 meta:
   title: "Онлайн-тренировки с тренером в Москве | massash"

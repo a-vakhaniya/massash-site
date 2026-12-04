@@ -160,7 +160,7 @@
 | 7 | ✅ **Выполнено.** **Шапка** с параметрами (`active`, `top_text`), исправить выделение «Массаж» на rehab и training | 33 страницы | подсветка раздела, бургер на мобильном | 1,5 ч |
 | 8 | ✅ **Выполнено.** **CSS**: удалить inline-правила, совпадающие с main.css; «отличающиеся» перенести в main.css; хабы в общий раздел; удалить мёртвый CSS (vakhaniya и др.); поднять `?v=` | main.css, шаблоны, ручные страницы | скриншоты до и после на 1280 и 375 на 6 типовых страницах; без визуальных отличий | 3–4 ч |
 | 9 | ✅ **Выполнено.** **JS**: убрать inline `toggleMenu` и `toggleFaq`, перенести `toggleSvcGroup` в main.js | шаблоны, страницы | меню, аккордеон прайса, FAQ | 0,5 ч |
-| 10 | Уборка: удалить `rehab.html`, `fix_crosssell_pricelist.py`, `*.bak`; обновить CLAUDE.md (команда `build.py`, где лежат данные) | generator/, CLAUDE.md | — | 0,5 ч |
+| 10 | ✅ **Выполнено.** **Уборка**: удалить `rehab.html`, `fix_crosssell_pricelist.py`, `generate.py`, `*.bak`, поле `page_service`; `.gitattributes`, `.gitignore`; обновить CLAUDE.md (команда `build.py`) | generator/, CLAUDE.md | `--check` 0 отличий до и после | 0,5 ч |
 
 ### Этап 4 — выполнено
 - Разметка блока записи одна: `generator/templates/blocks/booking.html`. Страницы генератора подключают её через `includes/form.html`, 9 ручных страниц — через маркер `<!-- @block booking … -->` с параметрами `booking_title`, `wa_service`, `cta_sub`, `eyebrow`, `anketa_link="no"`.
@@ -217,7 +217,30 @@
 - privacy и oferta: на ≤768 ссылки шапки в строку с переносом (`css/legal.css`).
 - rehab/insult: кнопка «Как проходит» вела на несуществующий `#process`, теперь на `#approach`.
 
+### Этап 10 — выполнено
+- Удалены: шаблон `templates/rehab.html` (ни один yaml его не выбирал), разовый `fix_crosssell_pricelist.py`, обёртка `generate.py` (команда в CLAUDE.md заменена на `build.py`), все `*.bak*` (вне git; архив `massash-bak-2026-12-04.zip` рядом с папкой проекта).
+- Поле `page_service` убрано из 15 yaml: его не читали ни build.py, ни шаблоны.
+- `.gitattributes`: `* text=auto eol=lf`, картинки, pdf и шрифты — binary. Файлы в репозитории не изменились (renormalize — 0 файлов), предупреждений LF/CRLF больше нет.
+- `.gitignore`: добавлены `*.orig`, `*.tmp`, `*~`, `__pycache__/`, `*.pyc`, `.gigacode/`, `Thumbs.db`, `desktop.ini`, `.DS_Store`.
+- Не тронуты (решение владельца): `.kilo/` (старый worktree, после удаления — `git worktree prune`), `_archive/`, `assets/image/services/rehab/insult.jpg` (не используется), sitemap.xml (нет /anketa/, /privacy.html, /oferta.html), `.gigacode/`, `.claudeignore`.
+
 Итого около 15–18 часов работы. Этапы 0–3 дают основной эффект за 5–6 часов.
+
+## Итог аудита сквозных блоков
+**Где что лежит**
+- **Блоки** — `generator/templates/blocks/`: `header`, `footer`, `footer_legal`, `booking`, `reviews`, `price`, `pricelist`, `hero_facts`, `crosssell`, `directions`, `card_price`, `faq_item`. Страницы генератора подключают их через `templates/includes/`, ручные — маркером `<!-- @block имя параметр="…" -->…<!-- @endblock -->`.
+- **Данные** — `generator/content/`: `_services.yaml` (услуги, цены, `table_note`), `_crosssell.yaml` (плитки разделов), `_reviews.yaml` (отзывы), `_faq_shared.yaml` (общие ответы FAQ). Страница генератора — `<раздел>_<имя>.yaml`, шаблон выбирается по `section` или полю `template`.
+- **CSS** — только `css/main.css` (+ `variables.css`, `legal.css` для privacy/oferta). Отличия типа страницы — класс на `<body>` и `:where(.класс)` в разделе «ОТЛИЧИЯ ТИПОВ СТРАНИЦ» в конце main.css.
+- **JS** — только `js/main.js`, обработчики через addEventListener.
+- **Сборка** — `python generator/build.py` (пересобрать), `--check` (сравнить, ничего не пишет), `--check --diff`, `build.py <имя_yaml>`. После правки CSS/JS поднять `ASSET_VERSION` в build.py.
+
+**Правила для новой страницы**
+- В yaml обязательно `booking_title` (полная фраза «Записаться на …») и `service: <id>` (услуга заведена в `_services.yaml`).
+- Класс на `<body>` — из шаблона; новый тип страницы — новый класс и правила `:where(.класс)` в main.css.
+- Кнопка прокрутки — `data-scroll-to="id"`; без `onclick` и других inline-обработчиков.
+- Без `<style>` с общими стилями: на странице только то, что есть лишь на ней.
+- Цены, отзывы, плитки, шапку и футер не копировать в страницу — только блоки и данные.
+- После любой правки: `build.py`, затем `--check` = 0 отличий.
 
 ## Вопросы, которые нужно решить до этапов 2–3
 1. **Какая редакция отзывов главная?** Полная (главная и хабы, со словами «лечу», «лечебный», «диагностика») или сокращённая с юрфильтром (страницы услуг)? Я рекомендую сокращённую.

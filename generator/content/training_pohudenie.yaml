@@ -3,7 +3,6 @@ output_path: training/pohudenie/index.html
 service: training_pohudenie  # id услуги в _services.yaml (цены, hero, прайс)
 booking_title: "Записаться на тренировки для снижения веса"  # заголовок блока записи (H2), полная фраза
 
-page_service: "Тренировки для снижения веса"
 
 meta:
   title: "Тренировки для снижения веса в Москве — на дому | massash"
