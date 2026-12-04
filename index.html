@@ -19,9 +19,11 @@
 <link rel="canonical" href="https://massash.com/">
 <title>Массаж и реабилитация на дому в Москве — выезд специалиста | massash</title>
 <link rel="stylesheet" href="/css/variables.css">
-<link rel="stylesheet" href="/css/main.css?v=2026120302">
+<link rel="stylesheet" href="/css/main.css?v=2026120401">
 
-<link rel="icon" type="image/svg+xml" href="/assets/image/favicon.svg">
+<link rel="icon" href="/assets/image/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/image/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/image/apple-touch-icon.png">
 <style>
 /* Dropdown меню */
 .nav-dropdown { position: relative; }
@@ -112,37 +114,39 @@ a.btn-tile {
 <body>
 
 <!-- ═══════════ 1. HEADER ═══════════ -->
+<!-- @block header active="home" -->
 <header class="header">
   <div class="header-top">
     <div class="container">
-      <div class="header-top-text">Массажист и реабилитолог · Москва · тренирую с 2004 года</div>
+      <div class="header-top-text">Приём у м. Аэропорт · выезд по Москве и Подмосковью</div>
       <div class="header-top-phone"><a href="tel:+79266636641">+7 (926) 663-66-41</a></div>
     </div>
   </div>
   <nav class="header-nav">
-  <div class="container">
-    <div class="logo">mas<span>sash</span></div>
-    <ul class="nav-links">
-      <li><a href="/" class="active">Главная</a></li>
-      <li class="nav-dropdown">
-        <a href="#services" class="nav-dropdown-toggle">Услуги <span class="nav-arrow">▾</span></a>
-        <ul class="nav-dropdown-menu">
-          <li><a href="/massage/">Массаж</a></li>
-          <li><a href="/rehab/">Реабилитация</a></li>
-          <li><a href="/training/">Тренировки</a></li>
-        </ul>
-      </li>
-      <li><a href="/specialists/">Специалисты</a></li>
-      <li><a href="#reviews">Отзывы</a></li>
-      <li><a href="#contacts">Контакты</a></li>
-    </ul>
-    <button class="burger-btn" onclick="toggleMenu()" aria-label="Меню">
-      <span></span><span></span><span></span>
-    </button>
-    <button class="btn-book" onclick="document.getElementById(&#39;booking&#39;).scrollIntoView({behavior:&#39;smooth&#39;})">Записаться</button>
-  </div>
+    <div class="container">
+      <div class="logo"><img class="logo-icon" src="/assets/image/logo-sprout.svg" alt="" width="26" height="30">mas<span>sash</span></div>
+      <ul class="nav-links">
+        <li><a href="/" class="active">Главная</a></li>
+        <li class="nav-dropdown">
+          <a href="#services" class="nav-dropdown-toggle">Услуги <span class="nav-arrow">▾</span></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="/massage/">Массаж</a></li>
+            <li><a href="/rehab/">Реабилитация</a></li>
+            <li><a href="/training/">Тренировки</a></li>
+          </ul>
+        </li>
+        <li><a href="/specialists/">Специалисты</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+      <button class="burger-btn" onclick="toggleMenu()" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+      <button class="btn-book" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Записаться</button>
+    </div>
   </nav>
 </header>
+<!-- @endblock -->
 
 <!-- ═══════════ 2. HERO — Layout B (60/40) ═══════════ -->
 <section class="hero">
@@ -730,7 +734,7 @@ a.btn-tile {
   <div class="container">
     <div class="footer-grid">
       <div>
-        <div class="footer-logo">mas<span>sash</span></div>
+        <div class="footer-logo"><img class="logo-icon" src="/assets/image/logo-sprout-light.svg" alt="" width="25" height="28">mas<span>sash</span></div>
         <p class="footer-tagline">Профессиональный массаж, реабилитация и оздоровительные тренировки в Москве.</p>
       </div>
       <div>
@@ -777,5 +781,5 @@ a.btn-tile {
   </div>
 </footer>
 <!-- @endblock -->
-<script src="/js/main.js?v=2026120302"></script>
+<script src="/js/main.js?v=2026120401"></script>
 </body></html>

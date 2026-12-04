@@ -582,6 +582,11 @@ section { padding: 80px 0; }
   color: var(--text); letter-spacing: -0.01em; flex-shrink: 0;
 }
 .logo span { color: var(--green); }
+.logo a, .logo a:hover { color: inherit; }
+.logo-icon {
+  display: inline-block; height: 30px; width: auto;
+  margin-right: 2px; vertical-align: baseline;
+}
 
 .nav-links {
   display: flex; gap: 32px; list-style: none;
@@ -608,6 +613,8 @@ section { padding: 80px 0; }
 }
 .btn-book:hover { background: var(--green-dark); }
 .btn-book:active { transform: scale(0.98); }
+/* Бургер нужен только на мобильном (стили — в блоке @media max-width: 768px) */
+@media (min-width: 769px) { .burger-btn { display: none; } }
 
 
 
@@ -1036,8 +1043,10 @@ section { padding: 80px 0; }
 .footer-logo {
   font-family: var(--serif); font-size: 26px; font-weight: 500;
   color: #fff; margin-bottom: 10px;
+  line-height: 1; padding-top: 4px; /* верх ростка на уровне заголовков колонок */
 }
 .footer-logo span { color: var(--green); }
+.footer-logo .logo-icon { height: 28px; }
 .footer-tagline { font-size: 13px; color: #8A7E6F; line-height: 1.6; max-width: 220px; }
 
 .footer-col-title {
@@ -1276,6 +1285,7 @@ body {
 }
 .nav-dropdown-menu li a:hover { background: var(--bg-alt, #f5f2ed); color: var(--accent, #2d6a4f); }
 .nav-dropdown:hover .nav-dropdown-menu { display: block; }
+.nav-dropdown-menu li a.current { font-weight: 700; }
 
 /* ── BREADCRUMB ── */
 .breadcrumb { padding: 14px 0; border-bottom: 1px solid var(--border); background: var(--bg); }
