@@ -18,8 +18,8 @@
 <link rel="canonical" href="https://massash.com/massage/">
 <title>Массаж на дому в Москве — выезд специалиста | massash</title>
 
-<link rel="stylesheet" href="/css/variables.css?v=2026120402">
-<link rel="stylesheet" href="/css/main.css?v=2026120402">
+<link rel="stylesheet" href="/css/variables.css?v=2026120403">
+<link rel="stylesheet" href="/css/main.css?v=2026120403">
 <link rel="icon" href="/assets/image/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/image/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/image/apple-touch-icon.png">
@@ -51,11 +51,11 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
   <nav class="header-nav">
     <div class="container">
       <div class="logo"><a href="/"><img class="logo-icon" src="/assets/image/logo-sprout.svg" alt="" width="26" height="30">mas<span>sash</span></a></div>
-      <ul class="nav-links">
+      <ul class="nav-links" id="site-nav">
         <li><a href="/">Главная</a></li>
         <li class="nav-dropdown">
-          <a href="#" class="nav-dropdown-toggle active">Услуги <span class="nav-arrow">▾</span></a>
-          <ul class="nav-dropdown-menu">
+          <a href="#" class="nav-dropdown-toggle active" role="button" aria-expanded="false" aria-controls="nav-services">Услуги <span class="nav-arrow" aria-hidden="true">▾</span></a>
+          <ul class="nav-dropdown-menu" id="nav-services">
             <li><a href="/massage/" class="current">Массаж</a></li>
             <li><a href="/rehab/">Реабилитация</a></li>
             <li><a href="/training/">Тренировки</a></li>
@@ -65,10 +65,10 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
         <li><a href="#reviews">Отзывы</a></li>
         <li><a href="#contacts">Контакты</a></li>
       </ul>
-      <button class="burger-btn" onclick="toggleMenu()" aria-label="Меню">
+      <button class="burger-btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="site-nav">
         <span></span><span></span><span></span>
       </button>
-      <button class="btn-book" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Записаться</button>
+      <button class="btn-book" type="button" data-scroll-to="booking">Записаться</button>
     </div>
   </nav>
 </header>
@@ -84,8 +84,8 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
         <p class="massage-hero-seo">Массаж на дому в Москве от сертифицированного специалиста с профессиональной переподготовкой и более 20 лет работы с телом. Выезд на дом по Москве и Подмосковью.</p>
         <p class="massage-hero-desc">Снятие мышечного напряжения, работа с триггерными точками, улучшение кровообращения и лимфотока. Подбираю формат под вашу задачу — не шаблон, а осознанная работа.</p>
         <div class="massage-hero-actions">
-          <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Записаться на сеанс</button>
-          <button class="btn-outline" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Виды массажа</button>
+          <button class="btn-primary" data-scroll-to="booking">Записаться на сеанс</button>
+          <button class="btn-outline" data-scroll-to="services">Виды массажа</button>
         </div>
         <div class="massage-stats">
           <div>
@@ -666,7 +666,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
 
       <!-- @block faq_item id="visit" section="massage" q="Выезжаете ли вы на дом?" -->
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
+        <button class="faq-q">
           <span class="faq-q-text">Выезжаете ли вы на дом?</span>
           <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
         </button>
@@ -677,7 +677,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
 <!-- @endblock -->
 
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
+        <button class="faq-q">
           <span class="faq-q-text">Сколько длится сеанс массажа?</span>
           <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
         </button>
@@ -687,7 +687,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
       </div>
 
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
+        <button class="faq-q">
           <span class="faq-q-text">Нужна ли подготовка к массажу?</span>
           <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
         </button>
@@ -697,7 +697,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
       </div>
 
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
+        <button class="faq-q">
           <span class="faq-q-text">Как записаться на массаж?</span>
           <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
         </button>
@@ -707,7 +707,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
       </div>
 
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
+        <button class="faq-q">
           <span class="faq-q-text">Есть ли противопоказания к массажу?</span>
           <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
         </button>
@@ -844,11 +844,6 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
 </footer>
 <!-- @endblock -->
 
-<script src="/js/main.js?v=2026120402"></script>
-<script>
-function toggleMenu() {
-  document.querySelector('.nav-links').classList.toggle('open');
-}
-</script>
+<script src="/js/main.js?v=2026120403"></script>
 </body>
 </html>

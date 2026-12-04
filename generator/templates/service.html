@@ -52,8 +52,8 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
         <p class="service-hero-seo">{{ intro_text }}</p>
         <p class="service-hero-desc">{{ hero_subtitle }}</p>
         <div class="service-hero-actions">
-          <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Записаться на сеанс</button>
-          <button class="btn-outline" onclick="document.getElementById('process').scrollIntoView({behavior:'smooth'})">Как проходит</button>
+          <button class="btn-primary" data-scroll-to="booking">Записаться на сеанс</button>
+          <button class="btn-outline" data-scroll-to="process">Как проходит</button>
         </div>
 {% include 'blocks/hero_facts.html' %}
       </div>
@@ -180,7 +180,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
 
       {% for faq in faqs %}
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
+        <button class="faq-q">
           <span class="faq-q-text">{{ faq.q }}</span>
           <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
         </button>

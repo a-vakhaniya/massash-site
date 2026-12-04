@@ -129,53 +129,160 @@
   update();
 })();
 
-// FAQ accordion
-function toggleFaq(btn) {
-  const item = btn.closest('.faq-item');
-  const wrap = item.querySelector('.faq-a-wrap');
-  const isOpen = item.classList.contains('open');
-  // close all
-  document.querySelectorAll('.faq-item.open').forEach(el => {
-    el.classList.remove('open');
-    el.querySelector('.faq-a-wrap').style.maxHeight = '0';
-  });
-  if (!isOpen) {
-    item.classList.add('open');
-    wrap.style.maxHeight = wrap.scrollHeight + 'px';
+// «Читать полностью» у отзывов
+(function () {
+  function toggleReview(btn) {
+    var text = btn.previousElementSibling;
+    var isExpanded = text.style.webkitLineClamp === 'unset';
+    text.style.webkitLineClamp = isExpanded ? '4' : 'unset';
+    text.style.overflow = isExpanded ? 'hidden' : 'visible';
+    btn.textContent = isExpanded ? 'Читать полностью →' : 'Свернуть ↑';
   }
-}
-
-// Active nav on scroll
-const sections = document.querySelectorAll('section[id], section');
-const navLinks = document.querySelectorAll('.nav-links a');
-window.addEventListener('scroll', () => {
-  let current = '';
-  sections.forEach(s => {
-    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  document.querySelectorAll('.review-text').forEach(function (el) {
+    var btn = document.createElement('button');
+    btn.textContent = 'Читать полностью →';
+    btn.addEventListener('click', function () { toggleReview(btn); });
+    btn.style.cssText = 'font-size:0.8rem;color:#2d6a4f;cursor:pointer;background:none;border:none;padding:4px 0;display:block;margin-top:6px;';
+    el.parentNode.insertBefore(btn, el.nextSibling);
   });
-  navLinks.forEach(a => {
-    a.classList.remove('active');
-    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+})();
+
+/* ── МЕНЮ: бургер (≤768) и подменю «Услуги» ──
+   Раздел страницы (класс active) задаёт шапка, скрипт его не меняет.
+   Подменю: на десктопе открывается наведением (CSS) и кликом/Enter/пробелом (класс open). */
+(function () {
+  var nav = document.querySelector('.nav-links');
+  if (!nav) return;
+  var burger = document.querySelector('.burger-btn');
+  var dd = nav.querySelector('.nav-dropdown');
+  var toggle = dd && dd.querySelector('.nav-dropdown-toggle');
+  var mobile = window.matchMedia('(max-width: 768px)');
+
+  function isSubOpen() { return !!dd && dd.classList.contains('open'); }
+  function setSub(open) {
+    if (!dd) return;
+    dd.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function isNavOpen() { return nav.classList.contains('open'); }
+  function setNav(open) {
+    nav.classList.toggle('open', open);
+    if (burger) burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (!open) setSub(false);
+  }
+
+  if (burger) burger.addEventListener('click', function () { setNav(!isNavOpen()); });
+
+  if (toggle) {
+    toggle.addEventListener('click', function (e) {
+      e.preventDefault();
+      setSub(!isSubOpen());
+    });
+    // пробел у ссылки сам клик не даёт и прокручивает страницу
+    toggle.addEventListener('keydown', function (e) {
+      if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); setSub(!isSubOpen()); }
+    });
+    // десктоп: открытое кликом подменю закрывается, когда мышь ушла, как при наведении
+    dd.addEventListener('mouseleave', function () { if (!mobile.matches) setSub(false); });
+    // фокус ушёл из подменю (Tab) — закрыть
+    dd.addEventListener('focusout', function (e) {
+      if (e.relatedTarget && !dd.contains(e.relatedTarget)) setSub(false);
+    });
+  }
+
+  // выбор пункта меню закрывает меню
+  nav.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (a && a !== toggle) setNav(false);
   });
-});
 
-function toggleMenu() {
-  document.querySelector('.nav-links').classList.toggle('open');
-}
+  // тап или клик вне меню
+  document.addEventListener('click', function (e) {
+    if (!isNavOpen() && !isSubOpen()) return;
+    if (nav.contains(e.target) || (burger && burger.contains(e.target))) return;
+    setNav(false);
+  });
 
-// Review expand/collapse
-function toggleReview(btn) {
-  const text = btn.previousElementSibling;
-  const isExpanded = text.style.webkitLineClamp === 'unset';
-  text.style.webkitLineClamp = isExpanded ? '4' : 'unset';
-  text.style.overflow = isExpanded ? 'hidden' : 'visible';
-  btn.textContent = isExpanded ? 'Читать полностью →' : 'Свернуть ↑';
-}
+  // Esc: сначала подменю, затем бургер
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' && e.key !== 'Esc') return;
+    if (isSubOpen()) { setSub(false); toggle.focus(); }
+    else if (isNavOpen()) { setNav(false); if (burger) burger.focus(); }
+  });
 
-document.querySelectorAll('.review-text').forEach(function(el) {
-  var btn = document.createElement('button');
-  btn.textContent = 'Читать полностью →';
-  btn.onclick = function() { toggleReview(this); };
-  btn.style.cssText = 'font-size:0.8rem;color:#2d6a4f;cursor:pointer;background:none;border:none;padding:4px 0;display:block;margin-top:6px;';
-  el.parentNode.insertBefore(btn, el.nextSibling);
-});
+  // переход через 768 px — всё закрыть
+  var onBreakpoint = function () { setNav(false); };
+  if (mobile.addEventListener) mobile.addEventListener('change', onBreakpoint);
+  else if (mobile.addListener) mobile.addListener(onBreakpoint);
+})();
+
+/* ── FAQ, прайс специалиста, кнопки прокрутки, лайтбокс (делегирование) ── */
+(function () {
+  // FAQ страниц услуг: открыт один ответ
+  function toggleFaq(btn) {
+    var item = btn.closest('.faq-item');
+    var wrap = item.querySelector('.faq-a-wrap');
+    var isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(function (el) {
+      el.classList.remove('open');
+      el.querySelector('.faq-a-wrap').style.maxHeight = '0';
+      var q = el.querySelector('.faq-q');
+      if (q) q.setAttribute('aria-expanded', 'false');
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      wrap.style.maxHeight = wrap.scrollHeight + 'px';
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  }
+  // открыт/закрыт по классу .open у родителя
+  function toggleOpen(btn, parentSel) {
+    var box = btn.closest(parentSel);
+    btn.setAttribute('aria-expanded', box.classList.toggle('open') ? 'true' : 'false');
+  }
+
+  // начальное состояние aria-expanded
+  [['.faq-q', '.faq-item'], ['.sp-faq-q', '.sp-faq-item'], ['.sp-svc-group-header', '.sp-svc-group']].forEach(function (p) {
+    document.querySelectorAll(p[0]).forEach(function (btn) {
+      var box = btn.closest(p[1]);
+      if (box) btn.setAttribute('aria-expanded', box.classList.contains('open') ? 'true' : 'false');
+    });
+  });
+
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightbox-img');
+  function openLightbox(src) {
+    lightboxImg.src = src;
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var el;
+    if ((el = t.closest('.faq-q'))) { toggleFaq(el); return; }
+    if ((el = t.closest('.sp-faq-q'))) { toggleOpen(el, '.sp-faq-item'); return; }
+    if ((el = t.closest('.sp-svc-group-header'))) { toggleOpen(el, '.sp-svc-group'); return; }
+    if ((el = t.closest('[data-scroll-to]'))) {
+      // кнопка «Записаться», «Как проходит» и др.: плавная прокрутка к секции без смены адреса
+      var target = document.getElementById(el.getAttribute('data-scroll-to'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+      return;
+    }
+    if (lightbox) {
+      if ((el = t.closest('[data-lightbox]'))) { openLightbox(el.getAttribute('data-lightbox')); return; }
+      // клик по фону или по × закрывает, по самой картинке — нет
+      if (lightbox.contains(t) && t !== lightboxImg) closeLightbox();
+    }
+  });
+
+  if (lightbox) {
+    document.addEventListener('keydown', function (e) {
+      if ((e.key === 'Escape' || e.key === 'Esc') && lightbox.classList.contains('open')) closeLightbox();
+    });
+  }
+})();

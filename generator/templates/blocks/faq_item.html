@@ -20,7 +20,7 @@
       table=table if table is defined else None) -%}
 {%- if layout is defined and layout == 'sp' %}
       <div class="sp-faq-item">
-        <button class="sp-faq-q" onclick="toggleFaq(this)">
+        <button class="sp-faq-q">
           {{ question }}
           <span class="faq-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
         </button>
@@ -30,7 +30,7 @@
       </div>
 {%- else %}
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
+        <button class="faq-q">
           <span class="faq-q-text">{{ question }}</span>
           <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
         </button>

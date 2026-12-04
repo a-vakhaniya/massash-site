@@ -293,3 +293,11 @@
   .cookie-banner { left: 8px; right: 8px; bottom: 8px; gap: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.4; }
   .cookie-banner-btn { padding: 8px 16px; font-size: 13px; }
 }
+
+/* Шапка privacy.html и oferta.html на мобильном: ссылки разделов в строку с переносом, без бургера.
+   Перекрывает nav { display: none } из <style> страниц (header nav специфичнее). */
+@media (max-width: 768px) {
+  header { flex-wrap: wrap; row-gap: 8px; }
+  header nav { display: flex; flex-wrap: wrap; gap: 8px 16px; width: 100%; }
+  header nav a { margin-left: 0; }
+}

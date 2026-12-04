@@ -18,8 +18,8 @@
 <!-- Canonical -->
 <link rel="canonical" href="https://massash.com/">
 <title>Массаж и реабилитация на дому в Москве — выезд специалиста | massash</title>
-<link rel="stylesheet" href="/css/variables.css?v=2026120402">
-<link rel="stylesheet" href="/css/main.css?v=2026120402">
+<link rel="stylesheet" href="/css/variables.css?v=2026120403">
+<link rel="stylesheet" href="/css/main.css?v=2026120403">
 
 <link rel="icon" href="/assets/image/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/image/favicon-32.png" sizes="32x32" type="image/png">
@@ -61,11 +61,11 @@
   <nav class="header-nav">
     <div class="container">
       <div class="logo"><img class="logo-icon" src="/assets/image/logo-sprout.svg" alt="" width="26" height="30">mas<span>sash</span></div>
-      <ul class="nav-links">
+      <ul class="nav-links" id="site-nav">
         <li><a href="/" class="active">Главная</a></li>
         <li class="nav-dropdown">
-          <a href="#services" class="nav-dropdown-toggle">Услуги <span class="nav-arrow">▾</span></a>
-          <ul class="nav-dropdown-menu">
+          <a href="#services" class="nav-dropdown-toggle" role="button" aria-expanded="false" aria-controls="nav-services">Услуги <span class="nav-arrow" aria-hidden="true">▾</span></a>
+          <ul class="nav-dropdown-menu" id="nav-services">
             <li><a href="/massage/">Массаж</a></li>
             <li><a href="/rehab/">Реабилитация</a></li>
             <li><a href="/training/">Тренировки</a></li>
@@ -75,10 +75,10 @@
         <li><a href="#reviews">Отзывы</a></li>
         <li><a href="#contacts">Контакты</a></li>
       </ul>
-      <button class="burger-btn" onclick="toggleMenu()" aria-label="Меню">
+      <button class="burger-btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="site-nav">
         <span></span><span></span><span></span>
       </button>
-      <button class="btn-book" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Записаться</button>
+      <button class="btn-book" type="button" data-scroll-to="booking">Записаться</button>
     </div>
   </nav>
 </header>
@@ -93,8 +93,8 @@
       <p class="hero-byline">— Вахания Александр, персональный тренер с 2004 года, массажист-реабилитолог с 2020 года</p>
       <p class="hero-desc">Работаю с болью, движением и восстановлением. Не точечное снятие симптомов — а понимание причин и долгосрочный результат для каждого клиента.</p>
       <div class="hero-actions">
-        <button class="btn-primary" onclick="document.getElementById(&#39;booking&#39;).scrollIntoView({behavior:&#39;smooth&#39;})">Записаться на консультацию</button>
-        <button class="btn-outline" onclick="document.getElementById(&#39;services&#39;).scrollIntoView({behavior:&#39;smooth&#39;})">Узнать об услугах</button>
+        <button class="btn-primary" data-scroll-to="booking">Записаться на консультацию</button>
+        <button class="btn-outline" data-scroll-to="services">Узнать об услугах</button>
       </div>
       <div class="hero-stats">
         <div><div class="stat-num">20+</div><div class="stat-lbl">лет с телом</div></div>
@@ -530,7 +530,7 @@
     <div class="faq-list">
 
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
+        <button class="faq-q">
           <span class="faq-q-text">Что такое реабилитация и чем отличается от массажа?</span>
           <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
         </button>
@@ -540,7 +540,7 @@
       </div>
 
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
+        <button class="faq-q">
           <span class="faq-q-text">Сколько сеансов нужно для результата?</span>
           <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
         </button>
@@ -551,7 +551,7 @@
 
       <!-- @block faq_item id="online" -->
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
+        <button class="faq-q">
           <span class="faq-q-text">Работаете ли вы онлайн?</span>
           <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
         </button>
@@ -563,7 +563,7 @@
 
       <!-- @block faq_item id="visit" q="По каким районам Москвы выезжаете?" da="no" extra="Напишите или позвоните — уточним детали за 2 минуты." -->
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
+        <button class="faq-q">
           <span class="faq-q-text">По каким районам Москвы выезжаете?</span>
           <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
         </button>
@@ -574,7 +574,7 @@
 <!-- @endblock -->
 
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
+        <button class="faq-q">
           <span class="faq-q-text">Как записаться на консультацию?</span>
           <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
         </button>
@@ -710,5 +710,5 @@
   </div>
 </footer>
 <!-- @endblock -->
-<script src="/js/main.js?v=2026120402"></script>
+<script src="/js/main.js?v=2026120403"></script>
 </body></html>

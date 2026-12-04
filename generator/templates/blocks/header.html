@@ -4,12 +4,14 @@
     Параметры:
       active        home | massage | rehab | training | specialists | пусто — какой пункт меню выделен
                     (home: «Главная», логотип без ссылки; massage/rehab/training: «Услуги» и свой пункт
-                    в выпадающем меню — класс current; specialists: «Специалисты»)
+                    в выпадающем меню — класс current; specialists: «Специалисты»).
+                    Класс active ставит только шапка, main.js его не меняет.
+                    Бургер и подменю «Услуги» (тап, клик, Enter, пробел, Esc) обрабатывает main.js.
       top_text      свой текст верхней строки (по умолчанию общий, см. ниже)
       reviews_url   ссылка «Отзывы», по умолчанию #reviews (если на странице нет отзывов — /#reviews)
       contacts_url  ссылка «Контакты», по умолчанию #contacts
-      book_url      куда ведёт «Записаться», если на странице нет блока записи (например /#booking);
-                    без параметра кнопка прокручивает к #booking
+      book_url      куда ведёт «Записаться», если на странице нет блока записи (например /#booking) —
+                    тогда это ссылка; без параметра кнопка прокручивает к #booking (data-scroll-to)
 -#}
 {%- set active = active | default('') -%}
 {%- set sections = [('massage', 'Массаж'), ('rehab', 'Реабилитация'), ('training', 'Тренировки')] -%}
@@ -24,11 +26,11 @@
   <nav class="header-nav">
     <div class="container">
       <div class="logo">{% if active == 'home' %}{{ logo }}{% else %}<a href="/">{{ logo }}</a>{% endif %}</div>
-      <ul class="nav-links">
+      <ul class="nav-links" id="site-nav">
         <li><a href="/"{% if active == 'home' %} class="active"{% endif %}>Главная</a></li>
         <li class="nav-dropdown">
-          <a href="{{ '#services' if active == 'home' else '#' }}" class="nav-dropdown-toggle{% if active in ('massage', 'rehab', 'training') %} active{% endif %}">Услуги <span class="nav-arrow">▾</span></a>
-          <ul class="nav-dropdown-menu">
+          <a href="{{ '#services' if active == 'home' else '#' }}" class="nav-dropdown-toggle{% if active in ('massage', 'rehab', 'training') %} active{% endif %}" role="button" aria-expanded="false" aria-controls="nav-services">Услуги <span class="nav-arrow" aria-hidden="true">▾</span></a>
+          <ul class="nav-dropdown-menu" id="nav-services">
 {%- for key, label in sections %}
             <li><a href="/{{ key }}/"{% if active == key %} class="current"{% endif %}>{{ label }}</a></li>
 {%- endfor %}
@@ -38,13 +40,13 @@
         <li><a href="{{ reviews_url | default('#reviews') }}">Отзывы</a></li>
         <li><a href="{{ contacts_url | default('#contacts') }}">Контакты</a></li>
       </ul>
-      <button class="burger-btn" onclick="toggleMenu()" aria-label="Меню">
+      <button class="burger-btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="site-nav">
         <span></span><span></span><span></span>
       </button>
 {%- if book_url %}
-      <button class="btn-book" onclick="location.href='{{ book_url }}'">Записаться</button>
+      <a class="btn-book" href="{{ book_url }}">Записаться</a>
 {%- else %}
-      <button class="btn-book" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Записаться</button>
+      <button class="btn-book" type="button" data-scroll-to="booking">Записаться</button>
 {%- endif %}
     </div>
   </nav>

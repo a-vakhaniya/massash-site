@@ -9,7 +9,7 @@
       <div>
         <h2 class="service-price-h2">{{ s.price_title }}</h2>
         <p class="service-price-sub">{{ s.price_text }}</p>
-        <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">{{ s.cta }}</button>
+        <button class="btn-primary" data-scroll-to="booking">{{ s.cta }}</button>
       </div>
       <div>
         <div class="price-table{% if s.two_cols %} price-table--2col{% endif %}">

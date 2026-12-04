@@ -8,7 +8,7 @@
 {%- set g = svc_groups[key] %}
       <!-- Группа: {{ g.title }} -->
       <div class="sp-svc-group{% if loop.first %} open{% endif %}">
-        <button class="sp-svc-group-header" onclick="toggleSvcGroup(this)">
+        <button class="sp-svc-group-header">
           <div class="sp-svc-group-icon{% if g.terra %} terra{% endif %}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">{{ services.icons[g.icon] }}</svg>
           </div>

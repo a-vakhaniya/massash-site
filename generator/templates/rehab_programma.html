@@ -98,8 +98,8 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
         <h1 class="service-hero-h1">{{ hero.h1 }}</h1>
         <p class="service-hero-desc">{{ hero.subtitle }}</p>
         <div class="service-hero-actions">
-          <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Оставить заявку</button>
-          <button class="btn-outline" onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})">Как это работает</button>
+          <button class="btn-primary" data-scroll-to="booking">Оставить заявку</button>
+          <button class="btn-outline" data-scroll-to="how-it-works">Как это работает</button>
         </div>
         <div class="service-facts">
           {% for fact in hero.facts %}
@@ -204,7 +204,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
     <div class="prog-price-inner">
       <h2 class="prog-price-h2">{{ price_custom.title }}</h2>
       <p class="prog-price-text">{{ price_custom.text }}</p>
-      <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">{{ price_custom.cta }}</button>
+      <button class="btn-primary" data-scroll-to="booking">{{ price_custom.cta }}</button>
     </div>
   </div>
 </section>
@@ -226,7 +226,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
     <div class="faq-list">
       {% for item in faq %}
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
+        <button class="faq-q">
           <span class="faq-q-text">{{ item.question }}</span>
           <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
         </button>

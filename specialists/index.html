@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://massash.com/specialists/">
 <title>Специалисты massash — Москва | massash</title>
 
-<link rel="stylesheet" href="/css/variables.css?v=2026120402">
-<link rel="stylesheet" href="/css/main.css?v=2026120402">
+<link rel="stylesheet" href="/css/variables.css?v=2026120403">
+<link rel="stylesheet" href="/css/main.css?v=2026120403">
 <link rel="icon" href="/assets/image/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/image/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/image/apple-touch-icon.png">
@@ -164,6 +164,18 @@
   .specialists-grid { grid-template-columns: 1fr; }
 }
 </style>
+
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+(function(m,e,t,r,i,k,a){
+  m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+  m[i].l=1*new Date();
+  for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+  k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=109000859', 'ym');
+ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/109000859" style="position:absolute; left:-9999px;" alt=""></div></noscript>
 </head>
 <body>
 
@@ -179,11 +191,11 @@
   <nav class="header-nav">
     <div class="container">
       <div class="logo"><a href="/"><img class="logo-icon" src="/assets/image/logo-sprout.svg" alt="" width="26" height="30">mas<span>sash</span></a></div>
-      <ul class="nav-links">
+      <ul class="nav-links" id="site-nav">
         <li><a href="/">Главная</a></li>
         <li class="nav-dropdown">
-          <a href="#" class="nav-dropdown-toggle">Услуги <span class="nav-arrow">▾</span></a>
-          <ul class="nav-dropdown-menu">
+          <a href="#" class="nav-dropdown-toggle" role="button" aria-expanded="false" aria-controls="nav-services">Услуги <span class="nav-arrow" aria-hidden="true">▾</span></a>
+          <ul class="nav-dropdown-menu" id="nav-services">
             <li><a href="/massage/">Массаж</a></li>
             <li><a href="/rehab/">Реабилитация</a></li>
             <li><a href="/training/">Тренировки</a></li>
@@ -193,10 +205,10 @@
         <li><a href="/#reviews">Отзывы</a></li>
         <li><a href="#contacts">Контакты</a></li>
       </ul>
-      <button class="burger-btn" onclick="toggleMenu()" aria-label="Меню">
+      <button class="burger-btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="site-nav">
         <span></span><span></span><span></span>
       </button>
-      <button class="btn-book" onclick="location.href='/#booking'">Записаться</button>
+      <a class="btn-book" href="/#booking">Записаться</a>
     </div>
   </nav>
 </header>
@@ -335,11 +347,6 @@
 </footer>
 <!-- @endblock -->
 
-<script src="/js/main.js?v=2026120402"></script>
-<script>
-function toggleMenu() {
-  document.querySelector('.nav-links').classList.toggle('open');
-}
-</script>
+<script src="/js/main.js?v=2026120403"></script>
 </body>
 </html>

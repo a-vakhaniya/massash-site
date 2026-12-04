@@ -19,8 +19,8 @@
 <link rel="canonical" href="https://massash.com/rehab/perelom/">
 <title>Реабилитация после переломов и растяжений в Москве — на дому | massash</title>
 
-<link rel="stylesheet" href="/css/variables.css?v=2026120402">
-<link rel="stylesheet" href="/css/main.css?v=2026120402">
+<link rel="stylesheet" href="/css/variables.css?v=2026120403">
+<link rel="stylesheet" href="/css/main.css?v=2026120403">
 <link rel="icon" href="/assets/image/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/image/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/image/apple-touch-icon.png">
@@ -53,11 +53,11 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
   <nav class="header-nav">
     <div class="container">
       <div class="logo"><a href="/"><img class="logo-icon" src="/assets/image/logo-sprout.svg" alt="" width="26" height="30">mas<span>sash</span></a></div>
-      <ul class="nav-links">
+      <ul class="nav-links" id="site-nav">
         <li><a href="/">Главная</a></li>
         <li class="nav-dropdown">
-          <a href="#" class="nav-dropdown-toggle active">Услуги <span class="nav-arrow">▾</span></a>
-          <ul class="nav-dropdown-menu">
+          <a href="#" class="nav-dropdown-toggle active" role="button" aria-expanded="false" aria-controls="nav-services">Услуги <span class="nav-arrow" aria-hidden="true">▾</span></a>
+          <ul class="nav-dropdown-menu" id="nav-services">
             <li><a href="/massage/">Массаж</a></li>
             <li><a href="/rehab/" class="current">Реабилитация</a></li>
             <li><a href="/training/">Тренировки</a></li>
@@ -67,10 +67,10 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
         <li><a href="#reviews">Отзывы</a></li>
         <li><a href="#contacts">Контакты</a></li>
       </ul>
-      <button class="burger-btn" onclick="toggleMenu()" aria-label="Меню">
+      <button class="burger-btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="site-nav">
         <span></span><span></span><span></span>
       </button>
-      <button class="btn-book" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Записаться</button>
+      <button class="btn-book" type="button" data-scroll-to="booking">Записаться</button>
     </div>
   </nav>
 </header>
@@ -106,8 +106,8 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
           
         </div>
         <div class="service-hero-actions">
-          <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Записаться на сеанс</button>
-          <button class="btn-outline" onclick="document.getElementById('methodology').scrollIntoView({behavior:'smooth'})">Как проходит</button>
+          <button class="btn-primary" data-scroll-to="booking">Записаться на сеанс</button>
+          <button class="btn-outline" data-scroll-to="methodology">Как проходит</button>
         </div>
         <div class="service-facts">
           <div class="service-fact">
@@ -245,7 +245,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
       <div>
         <h2 class="service-price-h2">Стоимость работы</h2>
         <p class="service-price-sub">Цена зависит от длительности и от того, где проходит сеанс: у меня на м. Аэропорт или у вас дома.</p>
-        <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Записаться на сеанс</button>
+        <button class="btn-primary" data-scroll-to="booking">Записаться на сеанс</button>
       </div>
       <div>
         <div class="price-table price-table--2col">
@@ -305,7 +305,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
 
       <!-- Группа: Реабилитация -->
       <div class="sp-svc-group open">
-        <button class="sp-svc-group-header" onclick="toggleSvcGroup(this)">
+        <button class="sp-svc-group-header">
           <div class="sp-svc-group-icon terra">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
           </div>
@@ -398,7 +398,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
       </div>
       <!-- Группа: Массаж -->
       <div class="sp-svc-group">
-        <button class="sp-svc-group-header" onclick="toggleSvcGroup(this)">
+        <button class="sp-svc-group-header">
           <div class="sp-svc-group-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
@@ -475,7 +475,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
       </div>
       <!-- Группа: Тренировки -->
       <div class="sp-svc-group">
-        <button class="sp-svc-group-header" onclick="toggleSvcGroup(this)">
+        <button class="sp-svc-group-header">
           <div class="sp-svc-group-icon terra">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           </div>
@@ -778,7 +778,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
     <div class="faq-list">
       
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
+        <button class="faq-q">
           <span class="faq-q-text">Когда можно начинать реабилитацию после перелома?</span>
           <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
         </button>
@@ -788,7 +788,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
       </div>
       
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
+        <button class="faq-q">
           <span class="faq-q-text">Нужно ли разрешение врача?</span>
           <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
         </button>
@@ -798,7 +798,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
       </div>
       
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
+        <button class="faq-q">
           <span class="faq-q-text">Сколько сеансов нужно для восстановления?</span>
           <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
         </button>
@@ -808,7 +808,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
       </div>
       
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
+        <button class="faq-q">
           <span class="faq-q-text">Больно ли во время сеансов?</span>
           <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
         </button>
@@ -818,7 +818,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
       </div>
       
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
+        <button class="faq-q">
           <span class="faq-q-text">Когда нужно срочно к врачу?</span>
           <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
         </button>
@@ -828,7 +828,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
       </div>
       
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
+        <button class="faq-q">
           <span class="faq-q-text">Можно совмещать очные встречи и работу на расстоянии?</span>
           <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
         </button>
@@ -838,7 +838,7 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
       </div>
       
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
+        <button class="faq-q">
           <span class="faq-q-text">Выезжаете на дом?</span>
           <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
         </button>
@@ -1046,16 +1046,6 @@ ym(109000859, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataL
   </div>
 </footer>
 
-<script src="/js/main.js?v=2026120402"></script>
-<script>
-function toggleMenu() {
-  document.querySelector('.nav-links').classList.toggle('open');
-}
-
-function toggleSvcGroup(btn) {
-  var group = btn.closest('.sp-svc-group');
-  group.classList.toggle('open');
-}
-</script>
+<script src="/js/main.js?v=2026120403"></script>
 </body>
 </html>
